@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>입찰 1순위 스나이핑 분석기 V3.9 Pro (예측 기록·자동 채점)</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-sub: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.10);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.10);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.10);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.10);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --decision-bg: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      --opt-b-bg: linear-gradient(180deg, #ffffff 0%, #f0fdf8 100%);
+      --intuition-bg: linear-gradient(180deg, #ffffff 0%, #faf7ff 100%);
+      --mc-r1-bg: #f4fcf8;
+      --mc-r2-bg: #fffbf2;
+      --mc-r3-bg: #faf7ff;
+      --row-hover: #f8fafc;
+      --btn-sec-bg: #e2e8f0;
+      --btn-sec-hover: #cbd5e1;
+      --track-bg: #e2e8f0;
+      --verdict-good-text: #065f46;
+      --verdict-mid-text: #92400e;
+      --verdict-warn-text: #9f1239;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-sub: #1e293b;
+      --border: #273549;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --decision-bg: linear-gradient(180deg, #111827 0%, #0f1c33 100%);
+      --opt-b-bg: linear-gradient(180deg, #111827 0%, #0c2620 100%);
+      --intuition-bg: linear-gradient(180deg, #111827 0%, #1a152e 100%);
+      --mc-r1-bg: rgba(16, 185, 129, 0.08);
+      --mc-r2-bg: rgba(245, 158, 11, 0.08);
+      --mc-r3-bg: rgba(139, 92, 246, 0.09);
+      --row-hover: #1a2436;
+      --btn-sec-bg: #1e293b;
+      --btn-sec-hover: #334155;
+      --track-bg: #1e293b;
+      --verdict-good-text: #6ee7b7;
+      --verdict-mid-text: #fcd34d;
+      --verdict-warn-text: #fda4af;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 20px 48px;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1240px; margin: 0 auto; }
+
+    /* 상단 헤더 */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .header-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .badge-ver {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 0.86rem;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+    .btn-theme {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+    .btn-theme:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* 레이아웃 그리드 */
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+
+    /* 공통 카드 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .card h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: var(--text);
+    }
+
+    /* 최종 3단 선택지 카드 */
+    .decision-card {
+      border: 1.5px solid rgba(37, 99, 235, 0.28);
+      background: var(--decision-bg);
+      box-shadow: var(--shadow-md);
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 680px) { .decision-grid { grid-template-columns: 1fr; } }
+    .opt-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .opt-box:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .opt-box.opt-a { border-color: rgba(37, 99, 235, 0.35); }
+    .opt-box.opt-b {
+      border: 2px solid var(--green);
+      background: var(--opt-b-bg);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.12);
+    }
+    .opt-box.opt-c { border-color: rgba(124, 58, 237, 0.35); }
+    .opt-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .opt-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: -0.01em;
+    }
+    .opt-a .opt-tag { background: var(--accent-soft); color: var(--accent); }
+    .opt-b .opt-tag { background: var(--green-soft); color: var(--green); }
+    .opt-c .opt-tag { background: var(--purple-soft); color: var(--purple); }
+    .opt-val {
+      font-size: 1.68rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .opt-a .opt-val { color: var(--accent); }
+    .opt-b .opt-val { color: var(--green); }
+    .opt-c .opt-val { color: var(--purple); }
+    .opt-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+
+    .btn-copy {
+      background: var(--surface-sub);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-copy:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-save {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 7px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+    }
+    .btn-save:hover { opacity: 0.94; }
+
+    /* 1단계 내 감 카드 */
+    .intuition-card {
+      border: 1.5px solid rgba(124, 58, 237, 0.3);
+      background: var(--intuition-bg);
+    }
+
+    /* 드롭존 */
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      background: var(--surface-sub);
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .dropzone-title { font-size: 0.88rem; font-weight: 700; color: var(--accent); }
+    .dropzone-sub { font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
+
+    .excel-panel {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .excel-status {
+      font-size: 0.78rem;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+
+    /* 폼 요소 */
+    textarea {
+      width: 100%;
+      height: 140px;
+      background: var(--surface-sub);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    textarea:focus, select:focus, input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .controls { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
+    .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+    label.hint { white-space: nowrap; font-weight: 500; }
+    select, input[type="number"], input[type="text"] {
+      background: var(--surface-sub);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      flex: 1;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+    .btn-primary:hover { opacity: 0.95; }
+    .btn-secondary { background: var(--btn-sec-bg); color: var(--text-secondary); }
+    .btn-secondary:hover { background: var(--btn-sec-hover); }
+    .btn-danger-sm {
+      background: var(--rose-soft);
+      color: var(--rose);
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      border-radius: 7px;
+    }
+    .btn-danger-sm:hover { opacity: 0.85; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+    .hint { font-size: 0.8rem; color: var(--muted); }
+
+    /* KPI 카드 */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.77rem; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+    /* 상세 대조 카드 */
+    .blend-card { border: 1px solid var(--border); }
+    .blend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 680px) { .blend-grid { grid-template-columns: 1fr; } }
+    .blend-box {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .blend-verdict {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-sub);
+    }
+    .verdict-good { background: var(--green-soft); border-color: rgba(5, 150, 105, 0.3); color: var(--verdict-good-text); }
+    .verdict-mid { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.3); color: var(--verdict-mid-text); }
+    .verdict-warn { background: var(--rose-soft); border-color: rgba(225, 29, 72, 0.3); color: var(--verdict-warn-text); }
+
+    /* 이상치 & 편향 */
+    .outlier-box {
+      background: var(--rose-soft);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      color: var(--rose);
+      display: none;
+      font-weight: 500;
+    }
+    .bias-bar-wrap {
+      background: var(--surface-sub);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+    .bias-labels { display: flex; justify-content: space-between; font-size: 0.81rem; margin-bottom: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bias-track { height: 10px; background: var(--track-bg); border-radius: 999px; overflow: hidden; display: flex; }
+    .bias-down { background: linear-gradient(90deg, #3b82f6, #2563eb); height: 100%; transition: width 0.35s ease; }
+    .bias-up { background: linear-gradient(90deg, #f43f5e, #e11d48); height: 100%; transition: width 0.35s ease; }
+    .bias-verdict { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; text-align: center; font-weight: 600; }
+
+    /* 몬테카를로 */
+    .mc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 680px) { .mc-grid { grid-template-columns: 1fr; } }
+    .mc-card {
+      background: var(--surface-sub);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1.5px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .mc-card.rank-1 { border-color: rgba(5, 150, 105, 0.45); background: var(--mc-r1-bg); }
+    .mc-card.rank-2 { border-color: rgba(217, 119, 6, 0.40); background: var(--mc-r2-bg); }
+    .mc-card.rank-3 { border-color: rgba(124, 58, 237, 0.38); background: var(--mc-r3-bg); }
+    .mc-rank { font-size: 0.72rem; font-weight: 700; display: inline-block; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+    .rank-1 .mc-rank { background: var(--green-soft); color: var(--green); }
+    .rank-2 .mc-rank { background: var(--amber-soft); color: var(--amber); }
+    .rank-3 .mc-rank { background: var(--purple-soft); color: var(--purple); }
+    .mc-range { font-size: 1.04rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .mc-prob { font-size: 0.82rem; margin-top: 4px; color: var(--accent); font-weight: 700; }
+    .mc-mid { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+
+    /* 테이블 */
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.76rem;
+      background: var(--surface-sub);
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: var(--row-hover); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .actual-input {
+      width: 88px;
+      padding: 5px 7px !important;
+      font-size: 0.8rem !important;
+      font-weight: 700;
+      text-align: center;
+    }
+    .best-hit {
+      color: var(--green);
+      font-weight: 800;
+      background: var(--green-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+    .badge-win { background: var(--green-soft); color: var(--green); }
+    .badge-rel-high { background: var(--green-soft); color: var(--green); }
+    .badge-rel-mid { background: var(--amber-soft); color: var(--amber); }
+    .badge-rel-low { background: var(--rose-soft); color: var(--rose); }
+
+    .chart-wrap { position: relative; height: 280px; }
+    .chart-wrap-sm { position: relative; height: 220px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="header-title-wrap">
+          <h1>입찰 1순위 스나이핑 분석기</h1>
+          <span class="badge-ver">V3.9 PRO · 기록 & 자동채점</span>
+        </div>
+        <div class="subtitle">사전 직관(내 감) 고정 · A/B/C 최종 선택지 저장 · 개찰 후 실제 1순위 입력 시 자동 채점 · CSV 백업</div>
+      </div>
+      <div class="header-actions">
+        <div class="header-pill">
+          <span class="dot-live"></span>
+          <span>로컬 브라우저 분석 엔진 가동 중</span>
+        </div>
+        <button class="btn-theme" id="themeToggleBtn" onclick="toggleTheme()">🌙 다크 모드</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <!-- 1단계: 내 감 입력 -->
+        <div class="card intuition-card">
+          <h2>🧭 1단계: 내 감(직관) 먼저 적기</h2>
+          <div class="hint" style="margin-bottom:12px;">데이터를 보기 전에 머릿속 감을 먼저 적어두면 사후 착각을 막을 수 있습니다.</div>
+          <div class="controls" style="margin-top:0;">
+            <div class="row">
+              <label class="hint" for="myGutRate" style="color:var(--purple); font-weight:700;">내 감 사정률 (%)</label>
+              <input type="number" id="myGutRate" step="0.001" min="85" max="115" placeholder="예: 99.820" style="width: 180px; font-weight:800; color:var(--purple);" oninput="updateIntuitionBlend()" />
+            </div>
+            <div class="row">
+              <label class="hint" for="blendWeight">통합 비중 (모델:감)</label>
+              <select id="blendWeight" style="width: 180px;" onchange="updateIntuitionBlend()">
+                <option value="0.7" selected>모델 70% : 감 30% (권장)</option>
+                <option value="0.5">모델 50% : 감 50% (균형)</option>
+                <option value="0.3">모델 30% : 감 70% (직관 중시)</option>
+              </select>
+            </div>
+            <div class="row">
+              <label class="hint" for="myGutMemo">공고 / 판단 메모</label>
+              <input type="text" id="myGutMemo" placeholder="예: 군위 상수도, 참여 많음" style="width: 180px;" oninput="updateIntuitionBlend()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2단계: 엑셀 업로드 -->
+        <div class="card">
+          <h2>📂 2단계: 아이건설넷 엑셀 업로드</h2>
+          <div class="dropzone" id="dropzone" onclick="document.getElementById('excelFile').click()">
+            <div class="dropzone-title">엑셀 파일(.xlsx / .xls / .csv) 선택 또는 드래그</div>
+            <div class="dropzone-sub">브라우저 내부에서만 처리되며 외부로 전송되지 않습니다.</div>
+            <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" style="display:none;" />
+          </div>
+
+          <div class="excel-panel" id="excelPanel">
+            <div class="excel-status" id="excelStatus"></div>
+            <div class="row">
+              <label class="hint" for="agencySelect">발주처 선택</label>
+              <select id="agencySelect" style="width: 215px; font-weight: 700; color: var(--accent);" onchange="applyAgencyData()"></select>
+            </div>
+            <details style="margin-top:2px;">
+              <summary class="hint" style="cursor:pointer;">열(컬럼) 인식이 다를 경우 수동 지정</summary>
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+                <div class="row">
+                  <label class="hint" for="colAgency">발주처 열</label>
+                  <select id="colAgency" style="width: 195px;" onchange="rebuildAgencyGroups()"></select>
+                </div>
+                <div class="row">
+                  <label class="hint" for="colRate">사정률 열</label>
+                  <select id="colRate" style="width: 195px;" onchange="rebuildAgencyGroups()"></select>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- 데이터 및 옵션 -->
+        <div class="card">
+          <h2>
+            <span>1순위 사정률 데이터</span>
+            <span class="hint" id="activeAgencyBadge" style="color:var(--accent); font-weight:700;"></span>
+          </h2>
+          <textarea id="dataInput" placeholder="사정률 숫자(85~115)를 붙여넣으세요."></textarea>
+
+          <div class="controls">
+            <div class="row">
+              <label class="hint" for="orderSelect">입력 순서</label>
+              <select id="orderSelect" style="width: 200px;">
+                <option value="desc">최신 공고가 위 (아이건설넷)</option>
+                <option value="asc">오래된 공고가 위 (시간순)</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label class="hint" for="outlierFilter">이상치 필터</label>
+              <select id="outlierFilter" style="width: 200px;">
+                <option value="iqr" selected>구간 내 IQR 극단치 제외 (권장)</option>
+                <option value="range1">99.0% ~ 101.0% 범위만 사용</option>
+                <option value="none">제외 안 함 (원본 전체)</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label class="hint" for="snipeTol">스나이핑 기준</label>
+              <select id="snipeTol" style="width: 200px;">
+                <option value="0.10">±0.10%p 이내 (초정밀)</option>
+                <option value="0.15" selected>±0.15%p 이내 (실전 권장)</option>
+                <option value="0.20">±0.20%p 이내 (안정형)</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label class="hint" for="decayMode">최근 가중치</label>
+              <select id="decayMode" style="width: 200px;">
+                <option value="1">균등 (모든 회차 동일)</option>
+                <option value="2.5" selected>최근 가중 2.5x (권장)</option>
+                <option value="4">초단기 집중 4.0x</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label class="hint" for="binWidth">시뮬 구간 폭</label>
+              <select id="binWidth" style="width: 200px;">
+                <option value="0.05">0.05%p</option>
+                <option value="0.10" selected>0.10%p (표준)</option>
+                <option value="0.15">0.15%p</option>
+                <option value="0.20">0.20%p</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <label class="hint" for="stepSize">백테스팅 단위</label>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <input type="number" id="stepSize" value="5" min="3" max="15" style="width:70px; text-align:center; font-weight:700;" />
+                <span class="hint">개마다 갱신</span>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:6px;">
+              <button class="btn-primary" onclick="runAnalysis()">스나이핑 분석 실행</button>
+              <button class="btn-secondary" onclick="loadSample()">샘플</button>
+            </div>
+
+            <div class="hint" id="countInfo">데이터를 입력하거나 엑셀을 업로드하세요.</div>
+            <div class="outlier-box" id="outlierInfo"></div>
+          </div>
+        </div>
+
+        <!-- 상·하방 편향 -->
+        <div class="card">
+          <h2>100% 기준 상·하방 편향</h2>
+          <div class="bias-bar-wrap">
+            <div class="bias-labels">
+              <span style="color:var(--accent);" id="downLabel">100% 미만: -</span>
+              <span style="color:var(--rose);" id="upLabel">100% 이상: -</span>
+            </div>
+            <div class="bias-track">
+              <div class="bias-down" id="biasDownBar" style="width:50%;"></div>
+              <div class="bias-up" id="biasUpBar" style="width:50%;"></div>
+            </div>
+            <div class="bias-verdict" id="biasVerdict">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- 최상단: 최종 투찰 사정률 3단 선택지 + 저장 버튼 -->
+        <div class="card decision-card">
+          <h2>
+            <span>📌 최종 투찰 사정률 3단 선택지 (아이건설넷 입력용)</span>
+            <button class="btn-save" id="saveHistoryBtn" onclick="saveCurrentPrediction()">💾 현재 예측(A·B·C) 저장</button>
+          </h2>
+          <div class="decision-grid">
+            <div class="opt-box opt-a">
+              <div class="opt-top">
+                <span class="opt-tag">A. 데이터 안정형</span>
+                <button class="btn-copy" onclick="copyRate('optAVal', this)">복사</button>
+              </div>
+              <div class="opt-val" id="optAVal">-</div>
+              <div class="opt-desc" id="optADesc">1등 리듬 타겟 기준 (데이터 중심)</div>
+            </div>
+            <div class="opt-box opt-b">
+              <div class="opt-top">
+                <span class="opt-tag">B. 균형 통합형 ★추천</span>
+                <button class="btn-copy" onclick="copyRate('optBVal', this)">복사</button>
+              </div>
+              <div class="opt-val" id="optBVal">-</div>
+              <div class="opt-desc" id="optBDesc">모델 타겟 + 내 감(또는 밀집) 균형</div>
+            </div>
+            <div class="opt-box opt-c">
+              <div class="opt-top">
+                <span class="opt-tag">C. 밀집·직관형</span>
+                <button class="btn-copy" onclick="copyRate('optCVal', this)">복사</button>
+              </div>
+              <div class="opt-val" id="optCVal">-</div>
+              <div class="opt-desc" id="optCDesc">몬테카를로 1순위 밀집 + 내 감 반영</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 상단 KPI 3개 -->
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">스나이핑 1등 리듬</div>
+            <div class="kpi-val" id="winName" style="color:var(--green);">-</div>
+            <div class="kpi-sub" id="winSnipe">정밀 적중률: -</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">1등 리듬 다음 회차 타겟</div>
+            <div class="kpi-val" id="nextPred" style="color:var(--accent);">-</div>
+            <div class="kpi-sub" id="nextRange">스나이핑 범위: -</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">표본 기반 예측 신뢰도</div>
+            <div class="kpi-val" id="relVal">-</div>
+            <div class="kpi-sub" id="relSub">표본 수 및 검증 횟수 기준</div>
+          </div>
+        </div>
+
+        <!-- 내 감 + 모델 상세 대조 카드 -->
+        <div class="card blend-card">
+          <h2>
+            <span>⚖️ 내 감 vs 모델 상세 대조</span>
+            <span class="hint" id="blendMemoTag" style="color:var(--purple); font-weight:700;"></span>
+          </h2>
+          <div id="blendEmpty" class="hint">왼쪽 <strong>[1단계: 내 감(직관) 먼저 적기]</strong> 칸에 사정률(예: 99.820)을 입력하면 괴리 여부와 밀집 구간 일치도를 표시합니다.</div>
+          <div id="blendContent" style="display:none;">
+            <div class="blend-grid">
+              <div class="blend-box">
+                <div class="kpi-label">통합 기준점 (가중 합성)</div>
+                <div class="kpi-val" id="blendTarget" style="color:var(--purple);">-</div>
+                <div class="kpi-sub" id="blendZone">통합 존: -</div>
+              </div>
+              <div class="blend-box">
+                <div class="kpi-label">내 감 vs 모델 타겟 괴리</div>
+                <div class="kpi-val" id="blendDiff">-</div>
+                <div class="kpi-sub" id="blendInZone">스나이핑 존 포함 여부: -</div>
+              </div>
+              <div class="blend-box">
+                <div class="kpi-label">몬테카를로 TOP 3 일치 여부</div>
+                <div class="kpi-val" id="blendMcMatch">-</div>
+                <div class="kpi-sub" id="blendMcSub">밀집 구간 대조 결과</div>
+              </div>
+            </div>
+            <div class="blend-verdict" id="blendVerdict">-</div>
+          </div>
+        </div>
+
+        <!-- 몬테카를로 카드 -->
+        <div class="card">
+          <h2>
+            <span>🎯 최근 가중치 10,000회 몬테카를로 TOP 3 밀집 구간</span>
+            <button class="btn-secondary btn-sm" onclick="runMonteCarloOnly()">10,000회 재시뮬</button>
+          </h2>
+          <div class="hint" style="margin-bottom:12px;">※ 몬테카를로 구간 빈도는 과거 분포 기반 모의 빈도이며 실제 낙찰확률이 아닙니다.</div>
+          <div class="mc-grid" id="mcTop3"></div>
+          <div class="chart-wrap-sm">
+            <canvas id="mcChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 추세 차트 카드 -->
+        <div class="card">
+          <h2>
+            <span>실제 1순위 흐름 vs 1등 리듬 예측선 (보라별 ★: 내 감)</span>
+            <span class="hint" id="chartMeta"></span>
+          </h2>
+          <div class="chart-wrap">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 실전 예측 기록 및 사후 채점 히스토리 -->
+        <div class="card">
+          <h2>
+            <span>📚 실전 예측 기록 & 사후 자동 채점 <span class="badge badge-rel-high" id="historyCountBadge" style="margin-left:6px;">0건</span></span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-secondary btn-sm" onclick="exportHistoryCSV()">📥 CSV 백업</button>
+              <button class="btn-danger-sm" onclick="clearAllHistory()">전체 삭제</button>
+            </div>
+          </h2>
+          <div class="hint" style="margin-bottom:12px;">상단 <strong>[💾 현재 예측(A·B·C) 저장]</strong>을 누르면 날짜와 함께 기록됩니다. 개찰 후 '실제 1순위'를 입력하면 가장 가까웠던 선택지가 초록색으로 자동 채점됩니다.</div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>저장 일시</th>
+                  <th>발주처 / 메모</th>
+                  <th>내 감</th>
+                  <th>A (안정)</th>
+                  <th>B (균형)</th>
+                  <th>C (밀집)</th>
+                  <th>실제 1순위</th>
+                  <th>최적 적중</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody id="historyTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 백테스팅 성적표 -->
+        <div class="card">
+          <h2>
+            <span>4가지 리듬 워크포워드 백테스팅 성적표</span>
+            <span class="hint" id="reliabilityBanner"></span>
+          </h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>순위</th>
+                  <th>리듬 전략</th>
+                  <th id="thSnipe">스나이핑 적중률</th>
+                  <th>평균 오차 (MAE)</th>
+                  <th>다음 회차 타겟</th>
+                </tr>
+              </thead>
+              <tbody id="scoreTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 구간별 검증 로그 -->
+        <div class="card">
+          <h2>구간별 검증 로그 (1등 리듬 기준 · 학습 구간 내 이상치 분리)</h2>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>검증 구간</th>
+                  <th>학습 수</th>
+                  <th>구간 타겟값</th>
+                  <th>스나이핑 적중</th>
+                  <th>실제 구간 평균</th>
+                </tr>
+              </thead>
+              <tbody id="logTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    Chart.defaults.font.family = '"Pretendard", -apple-system, BlinkMacSystemFont, sans-serif';
+
+    const HISTORY_KEY = 'snipe_prediction_history_v39';
+
+    let trendChartObj = null;
+    let mcChartObj = null;
+    let activeData = [];
+
+    let excelRows = [];
+    let excelHeaders = [];
+    let agencyMap = new Map();
+
+    let latestState = {
+      parsedData: [],
+      winner: null,
+      snipeTol: 0.15,
+      mcTop3: [],
+      mcChartBins: [],
+      mcTop3Set: new Map(),
+      gutVal: null,
+      optA: null,
+      optB: null,
+      optC: null
+    };
+
+    function isDark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeToggleBtn').textContent = '☀️ 라이트 모드';
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+        document.getElementById('themeToggleBtn').textContent = '🌙 다크 모드';
+      }
+      localStorage.setItem('snipe_theme', theme);
+
+      if (latestState.mcChartBins.length) {
+        renderMonteCarloChartOnly(latestState.mcChartBins, latestState.mcTop3Set);
+      }
+      if (latestState.winner) {
+        renderTrendChart(latestState.parsedData, latestState.winner, latestState.snipeTol, latestState.gutVal);
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(isDark() ? 'light' : 'dark');
+    }
+
+    /* ===== 예측 기록 저장 / 렌더링 / 자동 채점 / CSV 백업 ===== */
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistoryList(list) {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+    }
+
+    function formatNow() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function saveCurrentPrediction() {
+      if (latestState.optA === null || latestState.optB === null || latestState.optC === null) {
+        alert('먼저 분석을 실행해 A·B·C 값을 생성해 주세요.');
+        return;
+      }
+
+      const agency = document.getElementById('activeAgencyBadge').textContent || '직접 입력';
+      const memo = (document.getElementById('myGutMemo').value || '').trim();
+      const record = {
+        id: Date.now(),
+        date: formatNow(),
+        agency,
+        memo,
+        gut: latestState.gutVal !== null ? Number(latestState.gutVal.toFixed(3)) : null,
+        optA: Number(latestState.optA.toFixed(3)),
+        optB: Number(latestState.optB.toFixed(3)),
+        optC: Number(latestState.optC.toFixed(3)),
+        actual: null
+      };
+
+      const list = loadHistory();
+      list.unshift(record);
+      saveHistoryList(list);
+      renderHistoryTable();
+
+      const btn = document.getElementById('saveHistoryBtn');
+      const orig = btn.textContent;
+      btn.textContent = '✅ 기록 저장 완료!';
+      setTimeout(() => { btn.textContent = orig; }, 1300);
+    }
+
+    function updateHistoryActual(id, valStr) {
+      const list = loadHistory();
+      const item = list.find(r => r.id === id);
+      if (!item) return;
+
+      const parsed = parseFloat(valStr);
+      item.actual = (!isNaN(parsed) && parsed >= 85 && parsed <= 115) ? Number(parsed.toFixed(4)) : null;
+      saveHistoryList(list);
+      renderHistoryTable();
+    }
+
+    function deleteHistoryItem(id) {
+      const list = loadHistory().filter(r => r.id !== id);
+      saveHistoryList(list);
+      renderHistoryTable();
+    }
+
+    function clearAllHistory() {
+      const list = loadHistory();
+      if (!list.length) return;
+      if (!confirm(`저장된 예측 기록 ${list.length}건을 모두 삭제할까요?`)) return;
+      saveHistoryList([]);
+      renderHistoryTable();
+    }
+
+    function renderHistoryTable() {
+      const list = loadHistory();
+      document.getElementById('historyCountBadge').textContent = `${list.length}건`;
+      const tbody = document.getElementById('historyTable');
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:22px;">아직 저장된 예측 기록이 없습니다. 상단의 [💾 현재 예측(A·B·C) 저장]을 눌러 기록을 남겨보세요.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(r => {
+        let bestKey = '';
+        let bestErr = null;
+        if (r.actual !== null && !isNaN(r.actual)) {
+          const diffs = [
+            { k: 'A', err: Math.abs(r.actual - r.optA) },
+            { k: 'B', err: Math.abs(r.actual - r.optB) },
+            { k: 'C', err: Math.abs(r.actual - r.optC) }
+          ].sort((a, b) => a.err - b.err);
+          bestKey = diffs[0].k;
+          bestErr = diffs[0].err;
+        }
+
+        const fmtOpt = (key, val) => {
+          const txt = `${Number(val).toFixed(3)}%`;
+          return bestKey === key ? `<span class="best-hit">${txt}</span>` : txt;
+        };
+
+        const agencyMemo = r.memo
+          ? `<strong>${r.agency}</strong><br><span class="hint">${r.memo}</span>`
+          : `<strong>${r.agency}</strong>`;
+
+        const bestLabel = bestKey
+          ? `<span class="badge badge-win">${bestKey} (±${bestErr.toFixed(3)}%p)</span>`
+          : `<span class="hint">-</span>`;
+
+        return `
+          <tr>
+            <td style="white-space:nowrap; font-size:0.78rem; color:var(--muted);">${r.date}</td>
+            <td>${agencyMemo}</td>
+            <td style="color:var(--purple); font-weight:600;">${r.gut !== null ? r.gut.toFixed(3) + '%' : '-'}</td>
+            <td>${fmtOpt('A', r.optA)}</td>
+            <td>${fmtOpt('B', r.optB)}</td>
+            <td>${fmtOpt('C', r.optC)}</td>
+            <td>
+              <input type="number" class="actual-input" step="0.001" min="85" max="115"
+                value="${r.actual !== null ? r.actual : ''}" placeholder="입력"
+                onchange="updateHistoryActual(${r.id}, this.value)" />
+            </td>
+            <td>${bestLabel}</td>
+            <td><button class="btn-danger-sm" onclick="deleteHistoryItem(${r.id})">삭제</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportHistoryCSV() {
+      const list = loadHistory();
+      if (!list.length) {
+        alert('내보낼 예측 기록이 없습니다.');
+        return;
+      }
+
+      const headers = ['저장일시', '발주처', '메모', '내감(%)', 'A_안정형(%)', 'B_균형형(%)', 'C_밀집형(%)', '실제1순위(%)', '최적선택지', '최소오차(%p)'];
+      const rows = list.map(r => {
+        let bestKey = '', bestErr = '';
+        if (r.actual !== null && !isNaN(r.actual)) {
+          const diffs = [
+            { k: 'A', err: Math.abs(r.actual - r.optA) },
+            { k: 'B', err: Math.abs(r.actual - r.optB) },
+            { k: 'C', err: Math.abs(r.actual - r.optC) }
+          ].sort((a, b) => a.err - b.err);
+          bestKey = diffs[0].k;
+          bestErr = diffs[0].err.toFixed(4);
+        }
+        return [
+          r.date,
+          r.agency,
+          r.memo || '',
+          r.gut !== null ? r.gut.toFixed(3) : '',
+          r.optA.toFixed(3),
+          r.optB.toFixed(3),
+          r.optC.toFixed(3),
+          r.actual !== null ? r.actual : '',
+          bestKey,
+          bestErr
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      });
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `입찰예측기록_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ===== 엑셀 업로드 및 파싱 ===== */
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('excelFile');
+
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleExcelFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', e => {
+      if (e.target.files.length) handleExcelFile(e.target.files[0]);
+    });
+
+    function copyRate(elemId, btn) {
+      const text = (document.getElementById(elemId).textContent || '').replace('%', '').trim();
+      if (!text || text === '-') return;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        btn.style.background = '#059669';
+        btn.style.color = '#ffffff';
+        btn.style.borderColor = '#059669';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 1200);
+      }).catch(() => {
+        prompt('아래 사정률을 복사하세요:', text);
+      });
+    }
+
+    function handleExcelFile(file) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const data = new Uint8Array(evt.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const raw2D = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+
+          if (!raw2D.length) {
+            document.getElementById('countInfo').textContent = '엑셀 파일에 데이터가 없습니다.';
+            return;
+          }
+
+          let headerIdx = 0, bestScore = -1;
+          const agencyKeys = ['발주처', '발주기관', '수요기관', '공고기관', '기관명'];
+          const rateKeys = ['1순위사정률', '1순위사정율', '사정률', '사정율', '예정가격사정률'];
+
+          for (let i = 0; i < Math.min(15, raw2D.length); i++) {
+            const rowStr = raw2D[i].map(c => String(c || '').replace(/\s+/g, '')).join(' ');
+            let score = 0;
+            if (agencyKeys.some(k => rowStr.includes(k))) score += 2;
+            if (rateKeys.some(k => rowStr.includes(k))) score += 2;
+            if (score > bestScore) { bestScore = score; headerIdx = i; }
+          }
+
+          excelHeaders = raw2D[headerIdx].map((h, idx) => String(h || '').trim() || `열 ${idx + 1}`);
+          excelRows = raw2D.slice(headerIdx + 1).filter(r => r.some(c => String(c || '').trim() !== ''));
+
+          let agIdx = excelHeaders.findIndex(h => agencyKeys.some(k => h.replace(/\s+/g, '').includes(k)));
+          let rtIdx = excelHeaders.findIndex(h => {
+            const clean = h.replace(/\s+/g, '');
+            return clean.includes('1순위사정률') || clean.includes('1순위사정율') || clean.includes('1순위투찰률');
+          });
+          if (rtIdx === -1) {
+            rtIdx = excelHeaders.findIndex(h => {
+              const clean = h.replace(/\s+/g, '');
+              return (clean.includes('사정률') || clean.includes('사정율')) && !clean.includes('나의');
+            });
+          }
+          if (rtIdx === -1) {
+            rtIdx = excelHeaders.findIndex(h => {
+              const clean = h.replace(/\s+/g, '');
+              return clean.includes('예정가격사정률') || clean.includes('예가율');
+            });
+          }
+
+          if (agIdx === -1) agIdx = 0;
+          if (rtIdx === -1) rtIdx = Math.min(1, excelHeaders.length - 1);
+
+          const colOpts = excelHeaders.map((h, i) => `<option value="${i}">${i + 1}. ${h}</option>`).join('');
+          document.getElementById('colAgency').innerHTML = colOpts;
+          document.getElementById('colRate').innerHTML = colOpts;
+          document.getElementById('colAgency').value = agIdx;
+          document.getElementById('colRate').value = rtIdx;
+
+          document.getElementById('excelPanel').style.display = 'flex';
+          document.getElementById('excelStatus').textContent = `✅ "${file.name}" 로드 완료 (${excelHeaders[rtIdx]} 기준)`;
+          rebuildAgencyGroups();
+        } catch (err) {
+          document.getElementById('countInfo').textContent = '엑셀 파일을 읽는 중 오류가 발생했습니다.';
+          console.error(err);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function normalizeRateCell(rawCell) {
+      const cleaned = String(rawCell || '').replace(/[,%\s]/g, '');
+      const match = cleaned.match(/\d+(?:\.\d+)?/);
+      if (!match) return null;
+      let val = parseFloat(match[0]);
+      if (isNaN(val)) return null;
+      if (val > 0.85 && val < 1.15) val = val * 100;
+      if (val < 85 || val > 115) return null;
+      return val;
+    }
+
+    function rebuildAgencyGroups() {
+      const agIdx = parseInt(document.getElementById('colAgency').value, 10);
+      const rtIdx = parseInt(document.getElementById('colRate').value, 10);
+
+      agencyMap = new Map();
+      const allRates = [];
+
+      for (const row of excelRows) {
+        const agency = String(row[agIdx] || '').trim();
+        const val = normalizeRateCell(row[rtIdx]);
+        if (val === null) continue;
+
+        allRates.push(val);
+        if (agency) {
+          if (!agencyMap.has(agency)) agencyMap.set(agency, []);
+          agencyMap.get(agency).push(val);
+        }
+      }
+
+      const sortedAgencies = Array.from(agencyMap.entries()).sort((a, b) => b[1].length - a[1].length);
+      const select = document.getElementById('agencySelect');
+      let html = `<option value="__ALL__">전체 발주처 통합 (${allRates.length}건)</option>`;
+      for (const [name, arr] of sortedAgencies) {
+        html += `<option value="${name.replace(/"/g, '&quot;')}">${name} (${arr.length}건)</option>`;
+      }
+      select.innerHTML = html;
+      agencyMap.set('__ALL__', allRates);
+
+      select.value = '__ALL__';
+      applyAgencyData();
+    }
+
+    function applyAgencyData() {
+      const key = document.getElementById('agencySelect').value;
+      const list = agencyMap.get(key) || [];
+      document.getElementById('dataInput').value = list.join('\n');
+      document.getElementById('activeAgencyBadge').textContent = key === '__ALL__' ? '전체 통합' : key;
+      document.getElementById('countInfo').textContent = `불러온 사정률 데이터: ${list.length}개`;
+      if (list.length >= 7) {
+        runAnalysis();
+      }
+    }
+
+    function parseInput() {
+      const raw = document.getElementById('dataInput').value || '';
+      const matches = raw.match(/\d+(?:\.\d+)?/g) || [];
+      const nums = [];
+
+      for (const token of matches) {
+        let v = parseFloat(token);
+        if (isNaN(v)) continue;
+        if (v > 0.85 && v < 1.15) v = v * 100;
+        if (v >= 85 && v <= 115) {
+          nums.push(v);
+        }
+      }
+
+      if (document.getElementById('orderSelect').value === 'desc') {
+        nums.reverse();
+      }
+      return nums;
+    }
+
+    const mean = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
+    const median = arr => {
+      const s = [...arr].sort((a, b) => a - b);
+      const m = Math.floor(s.length / 2);
+      return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+    };
+    const std = arr => {
+      if (!arr || arr.length < 2) return 0.15;
+      const m = mean(arr);
+      const sd = Math.sqrt(mean(arr.map(x => (x - m) ** 2)));
+      return sd > 0.001 ? sd : 0.15;
+    };
+
+    function randn() {
+      let u = 0, v = 0;
+      while (u === 0) u = Math.random();
+      while (v === 0) v = Math.random();
+      return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+    }
+
+    function getWeights(n, maxRatio) {
+      if (n <= 1 || maxRatio <= 1) return new Array(n).fill(1 / n);
+      const alpha = Math.log(maxRatio);
+      const raw = [];
+      let sum = 0;
+      for (let i = 0; i < n; i++) {
+        const w = Math.exp(alpha * (i / (n - 1)));
+        raw.push(w);
+        sum += w;
+      }
+      return raw.map(w => w / sum);
+    }
+
+    function computeWeightedKDE(data, maxRatio = 2.5, gridCount = 80) {
+      const minV = Math.min(...data) - 0.35;
+      const maxV = Math.max(...data) + 0.35;
+      const s = std(data);
+      const h = Math.max(0.10, 1.06 * s * Math.pow(data.length, -0.2));
+      const weights = getWeights(data.length, maxRatio);
+
+      let maxY = -1, peakX = mean(data);
+      for (let i = 0; i <= gridCount; i++) {
+        const x = minV + (maxV - minV) * (i / gridCount);
+        let sum = 0;
+        for (let j = 0; j < data.length; j++) {
+          const u = (x - data[j]) / h;
+          sum += weights[j] * Math.exp(-0.5 * u * u);
+        }
+        const y = sum / (h * Math.sqrt(2 * Math.PI));
+        if (y > maxY) { maxY = y; peakX = x; }
+      }
+      return { peakX };
+    }
+
+    function filterOutliersWithinSample(nums, mode) {
+      if (mode === 'none' || nums.length < 6) {
+        return { clean: [...nums], removed: [] };
+      }
+      if (mode === 'range1') {
+        const clean = [], removed = [];
+        nums.forEach(v => (v >= 99.0 && v <= 101.0) ? clean.push(v) : removed.push(v));
+        return { clean: clean.length >= 3 ? clean : [...nums], removed };
+      }
+      const sorted = [...nums].sort((a, b) => a - b);
+      const q1 = sorted[Math.floor(sorted.length * 0.25)];
+      const q3 = sorted[Math.floor(sorted.length * 0.75)];
+      const iqr = q3 - q1;
+      const low = q1 - 1.5 * iqr;
+      const high = q3 + 1.5 * iqr;
+      const clean = [], removed = [];
+      nums.forEach(v => (v >= low && v <= high) ? clean.push(v) : removed.push(v));
+      return { clean: clean.length >= 3 ? clean : [...nums], removed };
+    }
+
+    function evaluateReliability(sampleCount, evalCount) {
+      if (sampleCount >= 40 && evalCount >= 25) {
+        return { grade: '높음', badgeClass: 'badge-rel-high', sub: `표본 ${sampleCount}건 · 검증 ${evalCount}회 (비교적 안정)` };
+      }
+      if (sampleCount >= 15 && evalCount >= 10) {
+        return { grade: '보통', badgeClass: 'badge-rel-mid', sub: `표본 ${sampleCount}건 · 검증 ${evalCount}회 (참고용 적합)` };
+      }
+      return { grade: '낮음(주의)', badgeClass: 'badge-rel-low', sub: `표본 ${sampleCount}건 · 검증 ${evalCount}회 (과적합·변동 주의)` };
+    }
+
+    function runMonteCarlo(data, iterations = 10000) {
+      const binWidth = parseFloat(document.getElementById('binWidth').value) || 0.10;
+      const decayRatio = parseFloat(document.getElementById('decayMode').value) || 2.5;
+      const weights = getWeights(data.length, decayRatio);
+
+      const cdf = [];
+      let acc = 0;
+      for (let i = 0; i < weights.length; i++) {
+        acc += weights[i];
+        cdf.push(acc);
+      }
+
+      const s = std(data);
+      const noiseScale = Math.max(0.035, s * 0.22);
+      const bins = new Map();
+
+      for (let i = 0; i < iterations; i++) {
+        const r = Math.random();
+        let idx = cdf.findIndex(c => r <= c);
+        if (idx === -1) idx = data.length - 1;
+        const simVal = data[idx] + randn() * noiseScale;
+        const binIdx = Math.floor(simVal / binWidth);
+        bins.set(binIdx, (bins.get(binIdx) || 0) + 1);
+      }
+
+      const binList = Array.from(bins.entries()).map(([idx, count]) => {
+        const start = idx * binWidth;
+        const end = start + binWidth;
+        return { idx, start, end, mid: (start + end) / 2, count, prob: (count / iterations) * 100 };
+      });
+
+      const top3 = [...binList].sort((a, b) => b.count - a.count).slice(0, 3);
+      const top3Set = new Map(top3.map((b, i) => [b.idx, i + 1]));
+      const chartBins = binList.filter(b => b.prob >= 0.3).sort((a, b) => a.start - b.start);
+
+      latestState.mcTop3 = top3;
+      latestState.mcChartBins = chartBins;
+      latestState.mcTop3Set = top3Set;
+
+      renderMonteCarloUI(top3, chartBins, top3Set);
+      updateIntuitionBlend();
+    }
+
+    function renderMonteCarloUI(top3, chartBins, top3Set) {
+      const rankLabels = ['1순위 밀집 구간', '2순위 밀집 구간', '3순위 밀집 구간'];
+      document.getElementById('mcTop3').innerHTML = top3.map((b, i) => `
+        <div class="mc-card rank-${i + 1}">
+          <span class="mc-rank">${rankLabels[i]}</span>
+          <div class="mc-range">${b.start.toFixed(3)}% ~ ${b.end.toFixed(3)}%</div>
+          <div class="mc-prob">모의 빈도 ${b.prob.toFixed(1)}% (${b.count.toLocaleString()}회)</div>
+          <div class="mc-mid">구간 중앙값: <strong>${b.mid.toFixed(3)}%</strong></div>
+        </div>
+      `).join('');
+
+      renderMonteCarloChartOnly(chartBins, top3Set);
+    }
+
+    function renderMonteCarloChartOnly(chartBins, top3Set) {
+      const ctx = document.getElementById('mcChart').getContext('2d');
+      if (mcChartObj) mcChartObj.destroy();
+
+      const dark = isDark();
+      const tickColor = dark ? '#94a3b8' : '#64748b';
+      const gridColor = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.18)';
+
+      const colors = chartBins.map(b => {
+        const r = top3Set.get(b.idx);
+        if (r === 1) return dark ? '#34d399' : '#059669';
+        if (r === 2) return dark ? '#fbbf24' : '#d97706';
+        if (r === 3) return dark ? '#a78bfa' : '#7c3aed';
+        return dark ? 'rgba(56, 189, 248, 0.28)' : 'rgba(37, 99, 235, 0.22)';
+      });
+
+      mcChartObj = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: chartBins.map(b => `${b.start.toFixed(2)}~${b.end.toFixed(2)}%`),
+          datasets: [{
+            label: '모의 빈도 (%)',
+            data: chartBins.map(b => Number(b.prob.toFixed(2))),
+            backgroundColor: colors,
+            borderRadius: 6,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: dark ? '#1e293b' : '#0f172a', padding: 10, cornerRadius: 8 }
+          },
+          scales: {
+            x: { ticks: { color: tickColor, maxRotation: 45, font: { size: 11 } }, grid: { display: false } },
+            y: { ticks: { color: tickColor, callback: v => v + '%', font: { size: 11 } }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    function runMonteCarloOnly() {
+      if (activeData.length < 5) return;
+      runMonteCarlo(activeData, 10000);
+    }
+
+    const strategies = [
+      {
+        id: 'A',
+        name: 'A. 단기 추세형',
+        predict(history) {
+          const recent = history.slice(-5);
+          const n = recent.length;
+          if (n < 2) return recent[0];
+          const xMean = (n - 1) / 2, yMean = mean(recent);
+          let num = 0, den = 0;
+          for (let i = 0; i < n; i++) {
+            num += (i - xMean) * (recent[i] - yMean);
+            den += (i - xMean) ** 2;
+          }
+          const slope = den ? num / den : 0;
+          return yMean + slope * (n - xMean) * 0.5;
+        }
+      },
+      {
+        id: 'B',
+        name: 'B. 평균 회귀형',
+        predict(history) {
+          const overall = mean(history);
+          const recent3 = mean(history.slice(-3));
+          return overall - (recent3 - overall) * 0.6;
+        }
+      },
+      {
+        id: 'C',
+        name: 'C. 중기 안정형',
+        predict(history) { return median(history.slice(-15)); }
+      },
+      {
+        id: 'D',
+        name: 'D. 가중 밀집형 (KDE)',
+        predict(history) {
+          const decayRatio = parseFloat(document.getElementById('decayMode').value) || 2.5;
+          return computeWeightedKDE(history, decayRatio, 60).peakX;
+        }
+      }
+    ];
+
+    function updateBiasUI(data) {
+      const downCnt = data.filter(v => v < 100).length;
+      const upCnt = data.length - downCnt;
+      const downPct = (downCnt / data.length) * 100;
+      const upPct = 100 - downPct;
+
+      document.getElementById('downLabel').textContent = `100% 미만: ${downCnt}건 (${downPct.toFixed(1)}%)`;
+      document.getElementById('upLabel').textContent = `100% 이상: ${upCnt}건 (${upPct.toFixed(1)}%)`;
+      document.getElementById('biasDownBar').style.width = `${downPct}%`;
+      document.getElementById('biasUpBar').style.width = `${upPct}%`;
+
+      let verdict = '균형 장세 (상·하방 대등)';
+      if (downPct >= 60) verdict = '📉 100% 미만 비중 우세 (하방 편향)';
+      else if (upPct >= 60) verdict = '📈 100% 이상 비중 우세 (상방 편향)';
+      document.getElementById('biasVerdict').textContent = verdict;
+    }
+
+    function updateDecisionCards(modelTarget, mcTop1Mid, rawGut, modelWeight) {
+      const hasGut = !isNaN(rawGut) && rawGut >= 85 && rawGut <= 115;
+
+      const valA = modelTarget;
+      const valB = hasGut ? (modelTarget * modelWeight + rawGut * (1 - modelWeight)) : ((modelTarget + mcTop1Mid) / 2);
+      const valC = hasGut ? ((rawGut + mcTop1Mid) / 2) : mcTop1Mid;
+
+      latestState.optA = valA;
+      latestState.optB = valB;
+      latestState.optC = valC;
+
+      document.getElementById('optAVal').textContent = `${valA.toFixed(3)}%`;
+      document.getElementById('optADesc').textContent = `1등 리듬(${latestState.winner.name}) 타겟 · 순수 데이터 중심`;
+
+      document.getElementById('optBVal').textContent = `${valB.toFixed(3)}%`;
+      document.getElementById('optBDesc').textContent = hasGut
+        ? `모델 ${Math.round(modelWeight * 100)}% + 내 감 ${Math.round((1 - modelWeight) * 100)}% 합성값`
+        : `1등 리듬(${modelTarget.toFixed(3)}%)과 최다 밀집(${mcTop1Mid.toFixed(3)}%) 중간`;
+
+      document.getElementById('optCVal').textContent = `${valC.toFixed(3)}%`;
+      document.getElementById('optCDesc').textContent = hasGut
+        ? `내 감(${rawGut.toFixed(3)}%)과 최다 밀집(${mcTop1Mid.toFixed(3)}%) 중간`
+        : `몬테카를로 1순위 최다 밀집 구간 중앙값`;
+    }
+
+    function updateIntuitionBlend() {
+      if (!latestState.winner || !latestState.mcTop3.length) return;
+
+      const rawGut = parseFloat(document.getElementById('myGutRate').value);
+      const memo = (document.getElementById('myGutMemo').value || '').trim();
+      const modelWeight = parseFloat(document.getElementById('blendWeight').value) || 0.7;
+      const gutWeight = 1 - modelWeight;
+
+      const modelTarget = latestState.winner.nextPred;
+      const mcTop1Mid = latestState.mcTop3[0].mid;
+
+      updateDecisionCards(modelTarget, mcTop1Mid, rawGut, modelWeight);
+      document.getElementById('blendMemoTag').textContent = memo ? `메모: ${memo}` : '';
+
+      if (isNaN(rawGut) || rawGut < 85 || rawGut > 115) {
+        latestState.gutVal = null;
+        document.getElementById('blendEmpty').style.display = 'block';
+        document.getElementById('blendContent').style.display = 'none';
+        renderTrendChart(latestState.parsedData, latestState.winner, latestState.snipeTol, null);
+        return;
+      }
+
+      latestState.gutVal = rawGut;
+      const tol = latestState.snipeTol;
+      const blended = modelTarget * modelWeight + rawGut * gutWeight;
+      const diff = rawGut - modelTarget;
+      const absDiff = Math.abs(diff);
+      const inSnipeZone = absDiff <= tol;
+
+      let mcRankHit = 0;
+      for (let i = 0; i < latestState.mcTop3.length; i++) {
+        const b = latestState.mcTop3[i];
+        if (rawGut >= b.start && rawGut <= b.end) {
+          mcRankHit = i + 1;
+          break;
+        }
+      }
+
+      document.getElementById('blendEmpty').style.display = 'none';
+      document.getElementById('blendContent').style.display = 'block';
+
+      document.getElementById('blendTarget').textContent = `${blended.toFixed(3)}%`;
+      document.getElementById('blendZone').textContent =
+        `통합 존: ${(blended - tol).toFixed(3)}% ~ ${(blended + tol).toFixed(3)}%`;
+
+      const diffEl = document.getElementById('blendDiff');
+      diffEl.textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(3)}%p`;
+      diffEl.style.color = absDiff <= tol ? 'var(--green)' : absDiff <= 0.30 ? 'var(--amber)' : 'var(--rose)';
+      document.getElementById('blendInZone').textContent =
+        inSnipeZone ? `✅ 모델 스나이핑 존(±${tol.toFixed(2)}%p) 내부` : `⚠️ 모델 스나이핑 존 바깥`;
+
+      const mcEl = document.getElementById('blendMcMatch');
+      if (mcRankHit > 0) {
+        mcEl.textContent = `TOP ${mcRankHit} 구간 일치`;
+        mcEl.style.color = 'var(--green)';
+        const hitBin = latestState.mcTop3[mcRankHit - 1];
+        document.getElementById('blendMcSub').textContent =
+          `${hitBin.start.toFixed(3)}% ~ ${hitBin.end.toFixed(3)}% 구간 안`;
+      } else {
+        mcEl.textContent = 'TOP 3 구간 외';
+        mcEl.style.color = 'var(--amber)';
+        document.getElementById('blendMcSub').textContent = '밀집 핵심 3개 구간 바깥 위치';
+      }
+
+      const verdictEl = document.getElementById('blendVerdict');
+      verdictEl.className = 'blend-verdict';
+      if (inSnipeZone && mcRankHit > 0) {
+        verdictEl.classList.add('verdict-good');
+        verdictEl.textContent =
+          `✅ 강한 합의 구간: 내 감(${rawGut.toFixed(3)}%)이 모델 타겟 및 몬테카를로 TOP ${mcRankHit}와 정확히 겹칩니다. 위 B(균형 통합형) 중심으로 공략하기 좋은 자리입니다.`;
+      } else if (absDiff <= 0.25) {
+        verdictEl.classList.add('verdict-mid');
+        verdictEl.textContent =
+          `⚖️ 미세 조정 구간: 내 감과 모델 타겟 차이가 ${absDiff.toFixed(3)}%p로 크지 않습니다. 위 B(균형 통합형)나 C(밀집·직관형) 중에서 현장 분위기에 맞춰 고르세요.`;
+      } else {
+        verdictEl.classList.add('verdict-warn');
+        verdictEl.textContent =
+          `⚠️ 괴리 주의(${absDiff.toFixed(3)}%p 차이): 내 감(${rawGut.toFixed(3)}%)과 모델 타겟(${modelTarget.toFixed(3)}%)이 꽤 벌어졌습니다. 표본 수와 발주처 결을 한 번 더 확인하세요.`;
+      }
+
+      renderTrendChart(latestState.parsedData, latestState.winner, latestState.snipeTol, rawGut);
+    }
+
+    function runAnalysis() {
+      const parsedData = parseInput();
+      const filterMode = document.getElementById('outlierFilter').value;
+      const rawStep = parseInt(document.getElementById('stepSize').value, 10);
+      const step = isNaN(rawStep) ? 5 : Math.max(2, rawStep);
+      const snipeTol = parseFloat(document.getElementById('snipeTol').value) || 0.15;
+      const decayRatio = parseFloat(document.getElementById('decayMode').value) || 2.5;
+
+      if (parsedData.length < 7) {
+        document.getElementById('countInfo').textContent = `인식된 데이터: ${parsedData.length}개 (최소 7개 이상 필요)`;
+        return;
+      }
+
+      const effectiveStep = Math.min(step, Math.max(2, Math.floor(parsedData.length / 2)));
+      const { clean: data, removed } = filterOutliersWithinSample(parsedData, filterMode);
+      activeData = data;
+
+      document.getElementById('countInfo').textContent = `인식 ${parsedData.length}개 → 분석 반영 ${data.length}개`;
+      const outBox = document.getElementById('outlierInfo');
+      if (removed.length > 0) {
+        outBox.style.display = 'block';
+        outBox.textContent = `현재 표본 제외 이상치 (${removed.length}건): ${removed.map(v => v.toFixed(3)).join(', ')}`;
+      } else {
+        outBox.style.display = 'none';
+      }
+
+      updateBiasUI(data);
+
+      const results = strategies.map(st => {
+        const preds = new Array(parsedData.length).fill(null);
+        const logs = [];
+        let totalAbsErr = 0, evalCount = 0, snipeHits = 0;
+
+        for (let cp = effectiveStep; cp < parsedData.length; cp += effectiveStep) {
+          const rawHistory = parsedData.slice(0, cp);
+          const { clean: cleanHistory } = filterOutliersWithinSample(rawHistory, filterMode);
+          const predVal = st.predict(cleanHistory);
+
+          const endIdx = Math.min(cp + effectiveStep, parsedData.length);
+          const actualSlice = parsedData.slice(cp, endIdx);
+
+          let blockHits = 0;
+          for (let i = cp; i < endIdx; i++) {
+            preds[i] = predVal;
+            const err = Math.abs(parsedData[i] - predVal);
+            totalAbsErr += err;
+            evalCount++;
+            if (err <= snipeTol) { snipeHits++; blockHits++; }
+          }
+
+          logs.push({
+            range: `${cp + 1}~${endIdx}회`,
+            trainCount: `${cleanHistory.length}/${rawHistory.length}개`,
+            pred: predVal,
+            hits: `${blockHits} / ${actualSlice.length}회`,
+            actualMean: mean(actualSlice)
+          });
+        }
+
+        const nextPred = st.predict(data);
+        return {
+          ...st,
+          snipeHits,
+          evalCount,
+          snipeRate: evalCount > 0 ? (snipeHits / evalCount) * 100 : 0,
+          mae: evalCount > 0 ? totalAbsErr / evalCount : 0,
+          preds,
+          logs,
+          nextPred
+        };
+      });
+
+      results.sort((a, b) => (b.snipeRate - a.snipeRate) || (a.mae - b.mae));
+      const winner = results[0];
+      const rel = evaluateReliability(data.length, winner.evalCount);
+
+      latestState.parsedData = parsedData;
+      latestState.winner = winner;
+      latestState.snipeTol = snipeTol;
+
+      document.getElementById('thSnipe').textContent = `±${snipeTol.toFixed(2)}%p 적중률`;
+      document.getElementById('winName').textContent = winner.name;
+      document.getElementById('winSnipe').textContent =
+        `±${snipeTol.toFixed(2)}%p 적중: ${winner.snipeRate.toFixed(1)}% (${winner.snipeHits}/${winner.evalCount}회)`;
+      document.getElementById('nextPred').textContent = `${winner.nextPred.toFixed(3)}%`;
+      document.getElementById('nextRange').textContent =
+        `스나이핑 존: ${(winner.nextPred - snipeTol).toFixed(3)}% ~ ${(winner.nextPred + snipeTol).toFixed(3)}%`;
+
+      const relEl = document.getElementById('relVal');
+      relEl.textContent = rel.grade;
+      relEl.style.color = rel.grade.startsWith('높음') ? 'var(--green)' : rel.grade.startsWith('보통') ? 'var(--amber)' : 'var(--rose)';
+      document.getElementById('relSub').textContent = rel.sub;
+
+      document.getElementById('reliabilityBanner').innerHTML =
+        `<span class="badge ${rel.badgeClass}">신뢰도: ${rel.grade}</span> ${rel.sub}`;
+      document.getElementById('chartMeta').textContent = `${effectiveStep}개 단위 순차 검증 · 최근 가중치 ${decayRatio}x`;
+
+      document.getElementById('scoreTable').innerHTML = results.map((r, idx) => `
+        <tr>
+          <td>${idx === 0 ? '<span class="badge badge-win">1위</span>' : `${idx + 1}위`}</td>
+          <td><strong>${r.name}</strong></td>
+          <td style="color:var(--green); font-weight:700;">${r.snipeRate.toFixed(1)}% (${r.snipeHits}/${r.evalCount})</td>
+          <td>±${r.mae.toFixed(3)}%p</td>
+          <td style="color:var(--accent); font-weight:700;">${r.nextPred.toFixed(3)}%</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('logTable').innerHTML = winner.logs.map(l => `
+        <tr>
+          <td>${l.range}</td>
+          <td>${l.trainCount}</td>
+          <td style="color:var(--accent); font-weight:700;">${l.pred.toFixed(3)}%</td>
+          <td style="color:var(--green); font-weight:600;">${l.hits}</td>
+          <td>${l.actualMean.toFixed(3)}%</td>
+        </tr>
+      `).join('');
+
+      runMonteCarlo(data, 10000);
+    }
+
+    function renderTrendChart(data, winner, snipeTol, gutVal) {
+      const ctx = document.getElementById('trendChart').getContext('2d');
+      if (trendChartObj) trendChartObj.destroy();
+
+      const dark = isDark();
+      const tickColor = dark ? '#94a3b8' : '#64748b';
+      const gridColor = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.15)';
+      const legendColor = dark ? '#cbd5e1' : '#334155';
+      const hitColor = dark ? '#34d399' : '#059669';
+      const predColor = dark ? '#38bdf8' : '#2563eb';
+      const gutColor = dark ? '#a78bfa' : '#7c3aed';
+
+      const labels = data.map((_, i) => `${i + 1}회`);
+      labels.push(`${data.length + 1}회(타겟)`);
+
+      const actualSeries = [...data, null];
+      const predSeries = [...winner.preds, winner.nextPred];
+
+      const pointColors = data.map((v, i) => {
+        if (winner.preds[i] !== null && Math.abs(v - winner.preds[i]) <= snipeTol) return hitColor;
+        return tickColor;
+      });
+      pointColors.push(tickColor);
+
+      const datasets = [
+        {
+          label: '실제 1순위 (%) — 초록점: 스나이핑 적중',
+          data: actualSeries,
+          borderColor: dark ? '#64748b' : '#94a3b8',
+          borderWidth: 1.8,
+          pointRadius: 4,
+          pointBackgroundColor: pointColors,
+          pointBorderColor: pointColors,
+          tension: 0.18
+        },
+        {
+          label: `1등 리듬 타겟선 (${winner.name})`,
+          data: predSeries,
+          borderColor: predColor,
+          borderWidth: 2.5,
+          borderDash: [5, 4],
+          pointRadius: predSeries.map((_, i) => i === predSeries.length - 1 ? 7 : 2.5),
+          pointBackgroundColor: predSeries.map((_, i) => i === predSeries.length - 1 ? '#f43f5e' : predColor),
+          stepped: true
+        }
+      ];
+
+      if (gutVal !== null && !isNaN(gutVal)) {
+        const gutSeries = new Array(data.length).fill(null);
+        gutSeries.push(gutVal);
+        datasets.push({
+          label: `내 감 (${gutVal.toFixed(3)}%)`,
+          data: gutSeries,
+          borderColor: gutColor,
+          backgroundColor: gutColor,
+          pointStyle: 'star',
+          pointRadius: 11,
+          showLine: false
+        });
+      }
+
+      trendChartObj = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: legendColor, usePointStyle: true, padding: 14 } },
+            tooltip: { backgroundColor: dark ? '#1e293b' : '#0f172a', padding: 10, cornerRadius: 8 }
+          },
+          scales: {
+            x: { ticks: { color: tickColor, font: { size: 11 } }, grid: { color: gridColor } },
+            y: { ticks: { color: tickColor, font: { size: 11 } }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    function loadSample() {
+      const sample = [
+        100.182, 99.745, 100.312, 100.054, 98.410,
+        100.418, 99.815, 99.892, 100.274, 99.912,
+        99.540, 99.828, 100.355, 99.910, 99.742,
+        101.489, 99.805, 99.998, 100.261, 99.732,
+        99.895, 100.340, 99.874, 99.945, 100.290,
+        99.688, 99.860, 99.915, 99.950, 99.828
+      ];
+      document.getElementById('activeAgencyBadge').textContent = '샘플 데이터';
+      document.getElementById('dataInput').value = sample.join('\n');
+      runAnalysis();
+    }
+
+    window.onload = function() {
+      const savedTheme = localStorage.getItem('snipe_theme') || 'light';
+      applyTheme(savedTheme);
+      renderHistoryTable();
+      loadSample();
+    };
+  </script>
+</body>
+</html>
