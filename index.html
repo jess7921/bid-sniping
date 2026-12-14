@@ -1,100 +1,117 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="1순위 스나이핑" />
-  <title>입찰 1순위 스나이핑 분석기 V3.9 Pro (모바일 최적화)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2334d399' stroke-opacity='0.35' stroke-width='3'/%3E%3Ccircle cx='90' cy='90' r='40' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2.5' stroke-dasharray='7 5'/%3E%3Cline x1='90' y1='16' x2='90' y2='38' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='142' x2='90' y2='164' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='90' x2='38' y2='90' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='142' y1='90' x2='164' y2='90' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='56' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2334d399' stroke-opacity='0.35' stroke-width='3'/%3E%3Ccircle cx='90' cy='90' r='40' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2.5' stroke-dasharray='7 5'/%3E%3Cline x1='90' y1='16' x2='90' y2='38' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='142' x2='90' y2='164' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='90' x2='38' y2='90' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='142' y1='90' x2='164' y2='90' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='56' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SNIPE 1st" />
+  <title>SNIPE ARCHIVE V4.0 — 입찰 1순위 스나이핑 분석기</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2309090b'/%3E%3Cstop offset='100%25' stop-color='%23181612'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3df9e'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239a7624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='32' fill='none' stroke='%23d4af37' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%23d4af37' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='42' fill='none' stroke='%23d4af37' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3Cline x1='90' y1='18' x2='90' y2='36' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='144' x2='90' y2='162' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='90' x2='36' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='144' y1='90' x2='162' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='54' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2309090b'/%3E%3Cstop offset='100%25' stop-color='%23181612'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3df9e'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239a7624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='32' fill='none' stroke='%23d4af37' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%23d4af37' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='42' fill='none' stroke='%23d4af37' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3Cline x1='90' y1='18' x2='90' y2='36' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='144' x2='90' y2='162' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='90' x2='36' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='144' y1='90' x2='162' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='54' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-sub: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.08);
-      --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.10);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.10);
-      --purple: #7c3aed;
-      --purple-soft: rgba(124, 58, 237, 0.10);
-      --rose: #e11d48;
-      --rose-soft: rgba(225, 29, 72, 0.10);
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.08);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --decision-bg: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-      --opt-b-bg: linear-gradient(180deg, #ffffff 0%, #f0fdf8 100%);
-      --intuition-bg: linear-gradient(180deg, #ffffff 0%, #faf7ff 100%);
-      --mc-r1-bg: #f4fcf8;
-      --mc-r2-bg: #fffbf2;
-      --mc-r3-bg: #faf7ff;
-      --row-hover: #f8fafc;
-      --btn-sec-bg: #e2e8f0;
-      --btn-sec-hover: #cbd5e1;
-      --track-bg: #e2e8f0;
-      --verdict-good-text: #065f46;
-      --verdict-mid-text: #92400e;
-      --verdict-warn-text: #9f1239;
+      /* SLEEVE Quiet Luxury — Obsidian Dark (Default) */
+      --bg: #08080a;
+      --surface: #111115;
+      --surface-sub: #17171d;
+      --surface-elev: #1d1d24;
+      --border: rgba(212, 175, 55, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(212, 175, 55, 0.36);
+      --text: #f4f1ea;
+      --text-secondary: #cbc5b9;
+      --muted: #8b857a;
+      --gold: #d4af37;
+      --gold-bright: #ebd282;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.12);
+      --green: #45b98e;
+      --green-soft: rgba(69, 185, 142, 0.13);
+      --amber: #e2a84b;
+      --amber-soft: rgba(226, 168, 75, 0.13);
+      --purple: #bda0f5;
+      --purple-soft: rgba(189, 160, 245, 0.13);
+      --rose: #df6b7f;
+      --rose-soft: rgba(223, 107, 127, 0.13);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.48);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.62);
+      --header-bg: radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.14), transparent 46%), linear-gradient(135deg, #0d0d11 0%, #151418 60%, #1a1711 100%);
+      --decision-bg: linear-gradient(180deg, #131318 0%, #171510 100%);
+      --opt-b-bg: linear-gradient(180deg, #161511 0%, #1e1a10 100%);
+      --intuition-bg: linear-gradient(180deg, #121217 0%, #17141e 100%);
+      --mc-r1-bg: rgba(212, 175, 55, 0.08);
+      --mc-r2-bg: rgba(69, 185, 142, 0.07);
+      --mc-r3-bg: rgba(189, 160, 245, 0.07);
+      --row-hover: rgba(212, 175, 55, 0.05);
+      --btn-sec-bg: #1e1e26;
+      --btn-sec-hover: #292934;
+      --track-bg: #1e1e26;
+      --verdict-good-text: #7ce0b9;
+      --verdict-mid-text: #f1cb81;
+      --verdict-warn-text: #f39eab;
+      --serif: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+      --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
     }
 
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-sub: #1e293b;
-      --border: #273549;
-      --border-strong: #334155;
-      --text: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.15);
-      --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.14);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
-      --decision-bg: linear-gradient(180deg, #111827 0%, #0f1c33 100%);
-      --opt-b-bg: linear-gradient(180deg, #111827 0%, #0c2620 100%);
-      --intuition-bg: linear-gradient(180deg, #111827 0%, #1a152e 100%);
-      --mc-r1-bg: rgba(16, 185, 129, 0.08);
-      --mc-r2-bg: rgba(245, 158, 11, 0.08);
-      --mc-r3-bg: rgba(139, 92, 246, 0.09);
-      --row-hover: #1a2436;
-      --btn-sec-bg: #1e293b;
-      --btn-sec-hover: #334155;
-      --track-bg: #1e293b;
-      --verdict-good-text: #6ee7b7;
-      --verdict-mid-text: #fcd34d;
-      --verdict-warn-text: #fda4af;
+    [data-theme="light"] {
+      /* SLEEVE Quiet Luxury — Warm Ivory Paper */
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --surface-sub: #faf8f3;
+      --surface-elev: #f1ede4;
+      --border: rgba(154, 118, 36, 0.22);
+      --border-subtle: #e7e1d5;
+      --border-strong: rgba(154, 118, 36, 0.45);
+      --text: #171614;
+      --text-secondary: #3f3c36;
+      --muted: #787267;
+      --gold: #9a7624;
+      --gold-bright: #b58d31;
+      --gold-soft: rgba(154, 118, 36, 0.10);
+      --accent: #9a7624;
+      --accent-soft: rgba(154, 118, 36, 0.10);
+      --green: #1d7a57;
+      --green-soft: rgba(29, 122, 87, 0.10);
+      --amber: #b36b16;
+      --amber-soft: rgba(179, 107, 22, 0.10);
+      --purple: #6b46b2;
+      --purple-soft: rgba(107, 70, 178, 0.10);
+      --rose: #b8334a;
+      --rose-soft: rgba(184, 51, 74, 0.10);
+      --shadow-sm: 0 2px 8px rgba(23, 22, 20, 0.04);
+      --shadow-md: 0 8px 24px rgba(23, 22, 20, 0.07);
+      --shadow-lg: 0 14px 36px rgba(23, 22, 20, 0.10);
+      --header-bg: radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.18), transparent 48%), linear-gradient(135deg, #151412 0%, #23201b 62%, #2c2518 100%);
+      --decision-bg: linear-gradient(180deg, #ffffff 0%, #fcfaf4 100%);
+      --opt-b-bg: linear-gradient(180deg, #ffffff 0%, #faf5e6 100%);
+      --intuition-bg: linear-gradient(180deg, #ffffff 0%, #f9f7fc 100%);
+      --mc-r1-bg: #fbf7ec;
+      --mc-r2-bg: #f3faf6;
+      --mc-r3-bg: #f8f5fc;
+      --row-hover: #faf7f0;
+      --btn-sec-bg: #ede8dc;
+      --btn-sec-hover: #e1dacb;
+      --track-bg: #e7e1d5;
+      --verdict-good-text: #155c41;
+      --verdict-mid-text: #8c520d;
+      --verdict-warn-text: #942337;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 28px 20px 48px;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      padding: 28px 20px 56px;
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
@@ -102,45 +119,55 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .num { font-variant-numeric: tabular-nums; }
-    .container { max-width: 1240px; margin: 0 auto; }
+    .container { max-width: 1260px; margin: 0 auto; }
 
-    /* 상단 헤더 */
+    /* SLEEVE 에디토리얼 헤더 */
     .header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #1e3a8a 100%);
-      color: #ffffff;
+      background: var(--header-bg);
+      color: #f4f1ea;
       border-radius: 20px;
-      padding: 24px 28px;
+      padding: 26px 30px;
       margin-bottom: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       box-shadow: var(--shadow-lg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
     }
-    .header-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-eyebrow {
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #ebd282;
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    .header-title-wrap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
     h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-family: var(--serif);
+      font-size: 1.62rem;
+      font-weight: 700;
       margin: 0;
-      letter-spacing: -0.025em;
-      color: #ffffff;
+      letter-spacing: -0.01em;
+      color: #f9f6ef;
     }
     .badge-ver {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      font-size: 0.74rem;
+      background: rgba(212, 175, 55, 0.14);
+      color: #ebd282;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      font-family: var(--sans);
+      font-size: 0.72rem;
       padding: 3px 10px;
       border-radius: 999px;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.06em;
     }
     .subtitle {
-      color: #cbd5e1;
-      font-size: 0.86rem;
+      color: #b7b0a2;
+      font-size: 0.84rem;
       margin-top: 6px;
       font-weight: 400;
     }
@@ -151,81 +178,147 @@
       flex-wrap: wrap;
     }
     .header-pill {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.22);
       padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 0.78rem;
-      color: #e2e8f0;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      color: #dfd9cc;
       display: flex;
       align-items: center;
       gap: 8px;
     }
     .dot-live {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #45b98e;
+      box-shadow: 0 0 0 4px rgba(69, 185, 142, 0.22);
     }
     .btn-theme {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-size: 0.8rem;
+      background: rgba(212, 175, 55, 0.14);
+      color: #f3df9e;
+      border: 1px solid rgba(212, 175, 55, 0.40);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.18s ease, transform 0.12s ease;
+      transition: all 0.18s ease;
     }
-    .btn-theme:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-theme:hover {
+      background: rgba(212, 175, 55, 0.26);
+      border-color: #ebd282;
+    }
 
-    /* 레이아웃 그리드 */
-    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start; }
-    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    /* 레이아웃 */
+    .grid { display: grid; grid-template-columns: 356px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 940px) { .grid { grid-template-columns: 1fr; } }
 
     /* 공통 카드 */
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px 22px;
       margin-bottom: 18px;
       box-shadow: var(--shadow-sm);
       transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.2s ease;
     }
-    .card:hover { box-shadow: var(--shadow-md); }
+    .card:hover {
+      border-color: var(--border);
+      box-shadow: var(--shadow-md);
+    }
     .card h2 {
-      font-size: 0.98rem;
+      font-family: var(--serif);
+      font-size: 1.06rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.01em;
       margin: 0 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
       color: var(--text);
     }
+    .card-subtitle-en {
+      font-family: var(--serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
 
-    /* 최종 3단 선택지 카드 */
+    /* 최종 3단 선택지 카드 (SLEEVE Hero Panel) */
     .decision-card {
-      border: 1.5px solid rgba(37, 99, 235, 0.28);
+      border: 1px solid var(--border-strong);
       background: var(--decision-bg);
       box-shadow: var(--shadow-md);
-      scroll-margin-top: 14px;
+      scroll-margin-top: 16px;
     }
+    .decision-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .decision-title {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .decision-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-run-gold {
+      background: linear-gradient(135deg, #e2c15b 0%, #c69c2c 100%);
+      color: #11100c;
+      border: 1px solid rgba(255, 240, 190, 0.45);
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-run-gold:hover { filter: brightness(1.06); }
+    .btn-save {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(69, 185, 142, 0.38);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn-save:hover {
+      background: var(--green);
+      color: #091410;
+    }
+
     .decision-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
     @media (max-width: 680px) { .decision-grid { grid-template-columns: 1fr; } }
+
     .opt-box {
       background: var(--surface);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 16px;
       display: flex;
@@ -237,73 +330,67 @@
     .opt-box:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
     }
-    .opt-box.opt-a { border-color: rgba(37, 99, 235, 0.35); }
+    .opt-box.opt-a { border-color: rgba(69, 185, 142, 0.28); }
     .opt-box.opt-b {
-      border: 2px solid var(--green);
+      border: 1.5px solid var(--gold);
       background: var(--opt-b-bg);
-      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.12);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.12);
     }
-    .opt-box.opt-c { border-color: rgba(124, 58, 237, 0.35); }
+    .opt-box.opt-c { border-color: rgba(189, 160, 245, 0.28); }
     .opt-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .opt-tag {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.01em;
     }
-    .opt-a .opt-tag { background: var(--accent-soft); color: var(--accent); }
-    .opt-b .opt-tag { background: var(--green-soft); color: var(--green); }
+    .opt-a .opt-tag { background: var(--green-soft); color: var(--green); }
+    .opt-b .opt-tag { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.35); }
+    [data-theme="light"] .opt-b .opt-tag { color: var(--gold); }
     .opt-c .opt-tag { background: var(--purple-soft); color: var(--purple); }
     .opt-val {
-      font-size: 1.68rem;
+      font-family: var(--sans);
+      font-size: 1.72rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
     }
-    .opt-a .opt-val { color: var(--accent); }
-    .opt-b .opt-val { color: var(--green); }
+    .opt-a .opt-val { color: var(--green); }
+    .opt-b .opt-val { color: var(--gold-bright); }
+    [data-theme="light"] .opt-b .opt-val { color: var(--gold); }
     .opt-c .opt-val { color: var(--purple); }
-    .opt-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .opt-desc { font-size: 0.77rem; color: var(--muted); line-height: 1.45; }
 
     .btn-copy {
       background: var(--surface-sub);
       color: var(--text-secondary);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 5px 10px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
     }
     .btn-copy:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+      background: var(--gold);
+      color: #11100c;
+      border-color: var(--gold);
     }
-    .btn-save {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      color: #ffffff;
-      border-radius: 9px;
-      padding: 7px 13px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
-    }
-    .btn-save:hover { opacity: 0.94; }
 
     /* 1단계 내 감 카드 */
     .intuition-card {
-      border: 1.5px solid rgba(124, 58, 237, 0.3);
+      border: 1px solid rgba(189, 160, 245, 0.25);
       background: var(--intuition-bg);
     }
 
     /* 드롭존 */
     .dropzone {
-      border: 2px dashed var(--border-strong);
+      border: 1.5px dashed var(--border-strong);
       background: var(--surface-sub);
       border-radius: 12px;
       padding: 20px 14px;
@@ -312,25 +399,26 @@
       transition: all 0.2s ease;
     }
     .dropzone:hover, .dropzone.dragover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      border-color: var(--gold);
+      background: var(--gold-soft);
     }
-    .dropzone-title { font-size: 0.88rem; font-weight: 700; color: var(--accent); }
-    .dropzone-sub { font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
+    .dropzone-title { font-size: 0.86rem; font-weight: 700; color: var(--gold-bright); }
+    [data-theme="light"] .dropzone-title { color: var(--gold); }
+    .dropzone-sub { font-size: 0.75rem; color: var(--muted); margin-top: 5px; }
 
     .excel-panel {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-subtle);
       display: none;
       flex-direction: column;
       gap: 10px;
     }
     .excel-status {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--green);
       background: var(--green-soft);
-      border: 1px solid rgba(5, 150, 105, 0.25);
+      border: 1px solid rgba(69, 185, 142, 0.28);
       border-radius: 8px;
       padding: 8px 10px;
       font-weight: 600;
@@ -339,21 +427,21 @@
     /* 폼 요소 */
     textarea {
       width: 100%;
-      height: 140px;
+      height: 132px;
       background: var(--surface-sub);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 11px 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       resize: vertical;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     textarea:focus, select:focus, input:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
     }
     .controls { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
     .row { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
@@ -361,11 +449,11 @@
     select, input[type="number"], input[type="text"] {
       background: var(--surface-sub);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 7px 10px;
       font-size: 0.83rem;
-      font-family: inherit;
+      font-family: var(--sans);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
@@ -373,21 +461,25 @@
       cursor: pointer;
       border: none;
       border-radius: 10px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       font-weight: 700;
-      font-size: 0.88rem;
-      font-family: inherit;
+      font-size: 0.85rem;
+      font-family: var(--sans);
       transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
     button:active { transform: scale(0.98); }
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #e2c15b 0%, #c69c2c 100%);
+      color: #11100c;
       flex: 1;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.24);
     }
-    .btn-primary:hover { opacity: 0.95; }
-    .btn-secondary { background: var(--btn-sec-bg); color: var(--text-secondary); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--btn-sec-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
     .btn-secondary:hover { background: var(--btn-sec-hover); }
     .btn-danger-sm {
       background: var(--rose-soft);
@@ -395,54 +487,61 @@
       padding: 5px 9px;
       font-size: 0.74rem;
       border-radius: 7px;
+      border: 1px solid rgba(223, 107, 127, 0.25);
     }
     .btn-danger-sm:hover { opacity: 0.85; }
-    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
-    .hint { font-size: 0.8rem; color: var(--muted); }
+    .btn-sm { padding: 6px 11px; font-size: 0.77rem; border-radius: 8px; }
+    .hint { font-size: 0.79rem; color: var(--muted); }
 
     /* KPI 카드 */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
     @media (max-width: 680px) { .kpi-grid { grid-template-columns: 1fr; } }
     .kpi {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
     }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 1.32rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    .kpi-sub { font-size: 0.77rem; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; letter-spacing: 0.01em; }
+    .kpi-val {
+      font-family: var(--sans);
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-top: 6px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
 
     /* 상세 대조 카드 */
-    .blend-card { border: 1px solid var(--border); }
     .blend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
     @media (max-width: 680px) { .blend-grid { grid-template-columns: 1fr; } }
     .blend-box {
       background: var(--surface-sub);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 13px;
+      padding: 13px 14px;
     }
     .blend-verdict {
       padding: 12px 14px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
       background: var(--surface-sub);
     }
-    .verdict-good { background: var(--green-soft); border-color: rgba(5, 150, 105, 0.3); color: var(--verdict-good-text); }
-    .verdict-mid { background: var(--amber-soft); border-color: rgba(217, 119, 6, 0.3); color: var(--verdict-mid-text); }
-    .verdict-warn { background: var(--rose-soft); border-color: rgba(225, 29, 72, 0.3); color: var(--verdict-warn-text); }
+    .verdict-good { background: var(--green-soft); border-color: rgba(69, 185, 142, 0.32); color: var(--verdict-good-text); }
+    .verdict-mid { background: var(--amber-soft); border-color: rgba(226, 168, 75, 0.32); color: var(--verdict-mid-text); }
+    .verdict-warn { background: var(--rose-soft); border-color: rgba(223, 107, 127, 0.32); color: var(--verdict-warn-text); }
 
     /* 이상치 & 편향 */
     .outlier-box {
       background: var(--rose-soft);
-      border: 1px solid rgba(225, 29, 72, 0.28);
+      border: 1px solid rgba(223, 107, 127, 0.28);
       border-radius: 8px;
       padding: 9px 11px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--rose);
       display: none;
       font-weight: 500;
@@ -451,13 +550,13 @@
       background: var(--surface-sub);
       border-radius: 12px;
       padding: 14px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-subtle);
     }
-    .bias-labels { display: flex; justify-content: space-between; font-size: 0.81rem; margin-bottom: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .bias-track { height: 10px; background: var(--track-bg); border-radius: 999px; overflow: hidden; display: flex; }
-    .bias-down { background: linear-gradient(90deg, #3b82f6, #2563eb); height: 100%; transition: width 0.35s ease; }
-    .bias-up { background: linear-gradient(90deg, #f43f5e, #e11d48); height: 100%; transition: width 0.35s ease; }
-    .bias-verdict { font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; text-align: center; font-weight: 600; }
+    .bias-labels { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bias-track { height: 9px; background: var(--track-bg); border-radius: 999px; overflow: hidden; display: flex; }
+    .bias-down { background: linear-gradient(90deg, #b89128, #e2c15b); height: 100%; transition: width 0.35s ease; }
+    .bias-up { background: linear-gradient(90deg, #b9485d, #df6b7f); height: 100%; transition: width 0.35s ease; }
+    .bias-verdict { font-size: 0.79rem; color: var(--text-secondary); margin-top: 8px; text-align: center; font-weight: 600; }
 
     /* 몬테카를로 */
     .mc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
@@ -466,30 +565,33 @@
       background: var(--surface-sub);
       border-radius: 12px;
       padding: 14px;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border-subtle);
       font-variant-numeric: tabular-nums;
     }
-    .mc-card.rank-1 { border-color: rgba(5, 150, 105, 0.45); background: var(--mc-r1-bg); }
-    .mc-card.rank-2 { border-color: rgba(217, 119, 6, 0.40); background: var(--mc-r2-bg); }
-    .mc-card.rank-3 { border-color: rgba(124, 58, 237, 0.38); background: var(--mc-r3-bg); }
-    .mc-rank { font-size: 0.72rem; font-weight: 700; display: inline-block; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
-    .rank-1 .mc-rank { background: var(--green-soft); color: var(--green); }
-    .rank-2 .mc-rank { background: var(--amber-soft); color: var(--amber); }
+    .mc-card.rank-1 { border-color: rgba(212, 175, 55, 0.45); background: var(--mc-r1-bg); }
+    .mc-card.rank-2 { border-color: rgba(69, 185, 142, 0.35); background: var(--mc-r2-bg); }
+    .mc-card.rank-3 { border-color: rgba(189, 160, 245, 0.35); background: var(--mc-r3-bg); }
+    .mc-rank { font-size: 0.71rem; font-weight: 700; display: inline-block; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
+    .rank-1 .mc-rank { background: var(--gold-soft); color: var(--gold-bright); }
+    [data-theme="light"] .rank-1 .mc-rank { color: var(--gold); }
+    .rank-2 .mc-rank { background: var(--green-soft); color: var(--green); }
     .rank-3 .mc-rank { background: var(--purple-soft); color: var(--purple); }
     .mc-range { font-size: 1.04rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
-    .mc-prob { font-size: 0.82rem; margin-top: 4px; color: var(--accent); font-weight: 700; }
-    .mc-mid { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+    .mc-prob { font-size: 0.81rem; margin-top: 4px; color: var(--gold-bright); font-weight: 700; }
+    [data-theme="light"] .mc-prob { color: var(--gold); }
+    .mc-mid { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
     /* 테이블 */
     .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
-    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
     th {
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       background: var(--surface-sub);
       white-space: nowrap;
+      letter-spacing: 0.02em;
     }
     tbody tr:hover { background: var(--row-hover); }
     tbody tr:last-child td { border-bottom: none; }
@@ -502,15 +604,18 @@
       text-align: center;
     }
     .best-hit {
-      color: var(--green);
+      color: var(--gold-bright);
       font-weight: 800;
-      background: var(--green-soft);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
       padding: 2px 6px;
       border-radius: 6px;
     }
+    [data-theme="light"] .best-hit { color: var(--gold); }
 
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
-    .badge-win { background: var(--green-soft); color: var(--green); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .badge-win { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.3); }
+    [data-theme="light"] .badge-win { color: var(--gold); }
     .badge-rel-high { background: var(--green-soft); color: var(--green); }
     .badge-rel-mid { background: var(--amber-soft); color: var(--amber); }
     .badge-rel-low { background: var(--rose-soft); color: var(--rose); }
@@ -520,37 +625,16 @@
 
     /* ===== 모바일 전용 최적화 (아이폰 등 680px 이하) ===== */
     @media (max-width: 680px) {
-      body {
-        padding: 14px 12px 40px;
-      }
-      .header {
-        padding: 18px 16px;
-        border-radius: 16px;
-        margin-bottom: 16px;
-      }
-      h1 {
-        font-size: 1.22rem;
-      }
-      .subtitle {
-        font-size: 0.8rem;
-      }
-      .header-actions {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .header-pill {
-        padding: 6px 10px;
-        font-size: 0.74rem;
-      }
-      .btn-theme {
-        padding: 7px 12px;
-        font-size: 0.76rem;
-      }
-      .card {
-        padding: 16px 14px;
-        border-radius: 14px;
-        margin-bottom: 14px;
-      }
+      body { padding: 14px 12px 42px; }
+      .header { padding: 18px 16px; border-radius: 16px; margin-bottom: 16px; }
+      h1 { font-size: 1.32rem; }
+      .subtitle { font-size: 0.79rem; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .header-pill { padding: 6px 10px; font-size: 0.73rem; }
+      .btn-theme { padding: 7px 12px; font-size: 0.75rem; }
+      .card { padding: 16px 14px; border-radius: 14px; margin-bottom: 14px; }
+      .decision-actions { width: 100%; }
+      .decision-actions button { flex: 1; text-align: center; padding: 10px 10px; }
       .controls .row,
       .excel-panel .row {
         flex-direction: column;
@@ -572,7 +656,6 @@
       .controls .row.row-inline input[type="number"] {
         width: 76px !important;
       }
-      /* 아이폰 사파리 입력 시 자동 확대 방지 */
       input[type="number"],
       input[type="text"],
       select,
@@ -583,15 +666,9 @@
         width: 96px !important;
         padding: 6px 8px !important;
       }
-      .opt-val {
-        font-size: 1.52rem;
-      }
-      .chart-wrap {
-        height: 230px;
-      }
-      .chart-wrap-sm {
-        height: 190px;
-      }
+      .opt-val { font-size: 1.56rem; }
+      .chart-wrap { height: 230px; }
+      .chart-wrap-sm { height: 190px; }
     }
   </style>
 </head>
@@ -599,18 +676,19 @@
   <div class="container">
     <div class="header">
       <div>
+        <div class="header-eyebrow">SNIPE ARCHIVE · QUIET LUXURY EDITION</div>
         <div class="header-title-wrap">
           <h1>입찰 1순위 스나이핑 분석기</h1>
-          <span class="badge-ver">V3.9 PRO · 모바일 최적화</span>
+          <span class="badge-ver">V4.0 SLEEVE</span>
         </div>
-        <div class="subtitle">사전 직관(내 감) 고정 · A/B/C 최종 선택지 저장 · 개찰 후 실제 1순위 입력 시 자동 채점 · CSV 백업</div>
+        <div class="subtitle">사전 직관 고정 · 원스톱 실행 & 저장 · 옵션 실시간 자동 반영 · 개찰 후 자동 채점</div>
       </div>
       <div class="header-actions">
         <div class="header-pill">
           <span class="dot-live"></span>
-          <span>로컬 브라우저 분석 엔진 가동 중</span>
+          <span>로컬 분석 엔진 가동 중</span>
         </div>
-        <button class="btn-theme" id="themeToggleBtn" onclick="toggleTheme()">🌙 다크 모드</button>
+        <button class="btn-theme" id="themeToggleBtn" onclick="toggleTheme()">☀️ 아이보리 라이트</button>
       </div>
     </div>
 
@@ -618,16 +696,17 @@
       <div>
         <!-- 1단계: 내 감 입력 -->
         <div class="card intuition-card">
-          <h2>🧭 1단계: 내 감(직관) 먼저 적기</h2>
-          <div class="hint" style="margin-bottom:12px;">데이터를 보기 전에 머릿속 감을 먼저 적어두면 사후 착각을 막을 수 있습니다.</div>
+          <span class="card-subtitle-en">STEP 01 · INTUITION</span>
+          <h2>내 감(직관) 먼저 적기</h2>
+          <div class="hint" style="margin-bottom:12px;">데이터를 보기 전에 머릿속 감을 먼저 고정해 두면 사후 착각을 막을 수 있습니다.</div>
           <div class="controls" style="margin-top:0;">
             <div class="row">
               <label class="hint" for="myGutRate" style="color:var(--purple); font-weight:700;">내 감 사정률 (%)</label>
-              <input type="number" id="myGutRate" step="0.001" min="85" max="115" placeholder="예: 99.820" style="width: 180px; font-weight:800; color:var(--purple);" oninput="updateIntuitionBlend()" />
+              <input type="number" id="myGutRate" step="0.001" min="85" max="115" placeholder="예: 99.820" style="width: 178px; font-weight:800; color:var(--purple);" oninput="updateIntuitionBlend()" />
             </div>
             <div class="row">
               <label class="hint" for="blendWeight">통합 비중 (모델:감)</label>
-              <select id="blendWeight" style="width: 180px;" onchange="updateIntuitionBlend()">
+              <select id="blendWeight" style="width: 178px;" onchange="updateIntuitionBlend()">
                 <option value="0.7" selected>모델 70% : 감 30% (권장)</option>
                 <option value="0.5">모델 50% : 감 50% (균형)</option>
                 <option value="0.3">모델 30% : 감 70% (직관 중시)</option>
@@ -635,14 +714,15 @@
             </div>
             <div class="row">
               <label class="hint" for="myGutMemo">공고 / 판단 메모</label>
-              <input type="text" id="myGutMemo" placeholder="예: 군위 상수도, 참여 많음" style="width: 180px;" oninput="updateIntuitionBlend()" />
+              <input type="text" id="myGutMemo" placeholder="예: 군위 상수도, 참여 많음" style="width: 178px;" oninput="updateIntuitionBlend()" />
             </div>
           </div>
         </div>
 
         <!-- 2단계: 엑셀 업로드 -->
         <div class="card">
-          <h2>📂 2단계: 아이건설넷 엑셀 업로드</h2>
+          <span class="card-subtitle-en">STEP 02 · ARCHIVE UPLOAD</span>
+          <h2>아이건설넷 엑셀 업로드</h2>
           <div class="dropzone" id="dropzone" onclick="document.getElementById('excelFile').click()">
             <div class="dropzone-title">엑셀 파일(.xlsx / .xls / .csv) 선택 또는 드래그</div>
             <div class="dropzone-sub">브라우저 내부에서만 처리되며 외부로 전송되지 않습니다.</div>
@@ -653,36 +733,37 @@
             <div class="excel-status" id="excelStatus"></div>
             <div class="row">
               <label class="hint" for="agencySelect">발주처 선택</label>
-              <select id="agencySelect" style="width: 215px; font-weight: 700; color: var(--accent);" onchange="applyAgencyData()"></select>
+              <select id="agencySelect" style="width: 210px; font-weight: 700; color: var(--gold-bright);" onchange="applyAgencyData()"></select>
             </div>
             <details style="margin-top:2px;">
               <summary class="hint" style="cursor:pointer;">열(컬럼) 인식이 다를 경우 수동 지정</summary>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
                 <div class="row">
                   <label class="hint" for="colAgency">발주처 열</label>
-                  <select id="colAgency" style="width: 195px;" onchange="rebuildAgencyGroups()"></select>
+                  <select id="colAgency" style="width: 190px;" onchange="rebuildAgencyGroups()"></select>
                 </div>
                 <div class="row">
                   <label class="hint" for="colRate">사정률 열</label>
-                  <select id="colRate" style="width: 195px;" onchange="rebuildAgencyGroups()"></select>
+                  <select id="colRate" style="width: 190px;" onchange="rebuildAgencyGroups()"></select>
                 </div>
               </div>
             </details>
           </div>
         </div>
 
-        <!-- 데이터 및 옵션 -->
+        <!-- 데이터 및 옵션 (변경 시 즉시 자동 재계산) -->
         <div class="card">
+          <span class="card-subtitle-en">STEP 03 · PARAMETERS</span>
           <h2>
             <span>1순위 사정률 데이터</span>
-            <span class="hint" id="activeAgencyBadge" style="color:var(--accent); font-weight:700;"></span>
+            <span class="hint" id="activeAgencyBadge" style="color:var(--gold); font-weight:700;"></span>
           </h2>
           <textarea id="dataInput" placeholder="사정률 숫자(85~115)를 붙여넣으세요."></textarea>
 
           <div class="controls">
             <div class="row">
               <label class="hint" for="orderSelect">입력 순서</label>
-              <select id="orderSelect" style="width: 200px;">
+              <select id="orderSelect" style="width: 196px;" onchange="runAnalysis(false)">
                 <option value="desc">최신 공고가 위 (아이건설넷)</option>
                 <option value="asc">오래된 공고가 위 (시간순)</option>
               </select>
@@ -690,7 +771,7 @@
 
             <div class="row">
               <label class="hint" for="outlierFilter">이상치 필터</label>
-              <select id="outlierFilter" style="width: 200px;">
+              <select id="outlierFilter" style="width: 196px;" onchange="runAnalysis(false)">
                 <option value="iqr" selected>구간 내 IQR 극단치 제외 (권장)</option>
                 <option value="range1">99.0% ~ 101.0% 범위만 사용</option>
                 <option value="none">제외 안 함 (원본 전체)</option>
@@ -699,7 +780,7 @@
 
             <div class="row">
               <label class="hint" for="snipeTol">스나이핑 기준</label>
-              <select id="snipeTol" style="width: 200px;">
+              <select id="snipeTol" style="width: 196px;" onchange="runAnalysis(false)">
                 <option value="0.10">±0.10%p 이내 (초정밀)</option>
                 <option value="0.15" selected>±0.15%p 이내 (실전 권장)</option>
                 <option value="0.20">±0.20%p 이내 (안정형)</option>
@@ -708,7 +789,7 @@
 
             <div class="row">
               <label class="hint" for="decayMode">최근 가중치</label>
-              <select id="decayMode" style="width: 200px;">
+              <select id="decayMode" style="width: 196px;" onchange="runAnalysis(false)">
                 <option value="1">균등 (모든 회차 동일)</option>
                 <option value="2.5" selected>최근 가중 2.5x (권장)</option>
                 <option value="4">초단기 집중 4.0x</option>
@@ -717,7 +798,7 @@
 
             <div class="row">
               <label class="hint" for="binWidth">시뮬 구간 폭</label>
-              <select id="binWidth" style="width: 200px;">
+              <select id="binWidth" style="width: 196px;" onchange="runAnalysis(false)">
                 <option value="0.05">0.05%p</option>
                 <option value="0.10" selected>0.10%p (표준)</option>
                 <option value="0.15">0.15%p</option>
@@ -728,13 +809,13 @@
             <div class="row row-inline">
               <label class="hint" for="stepSize">백테스팅 단위</label>
               <div style="display:flex; align-items:center; gap:6px;">
-                <input type="number" id="stepSize" value="5" min="3" max="15" style="width:70px; text-align:center; font-weight:700;" />
+                <input type="number" id="stepSize" value="5" min="3" max="15" style="width:68px; text-align:center; font-weight:700;" onchange="runAnalysis(false)" />
                 <span class="hint">개마다 갱신</span>
               </div>
             </div>
 
-            <div class="row row-inline" style="margin-top:6px;">
-              <button class="btn-primary" onclick="runAnalysis(true)">스나이핑 분석 실행</button>
+            <div class="row row-inline" style="margin-top:4px;">
+              <button class="btn-primary" onclick="runAnalysis(true)">▶ 분석 실행</button>
               <button class="btn-secondary" onclick="loadSample()">샘플</button>
             </div>
 
@@ -745,10 +826,11 @@
 
         <!-- 상·하방 편향 -->
         <div class="card">
+          <span class="card-subtitle-en">MARKET BIAS</span>
           <h2>100% 기준 상·하방 편향</h2>
           <div class="bias-bar-wrap">
             <div class="bias-labels">
-              <span style="color:var(--accent);" id="downLabel">100% 미만: -</span>
+              <span style="color:var(--gold);" id="downLabel">100% 미만: -</span>
               <span style="color:var(--rose);" id="upLabel">100% 이상: -</span>
             </div>
             <div class="bias-track">
@@ -761,16 +843,23 @@
       </div>
 
       <div>
-        <!-- 최상단: 최종 투찰 사정률 3단 선택지 + 저장 버튼 -->
+        <!-- 최상단: 최종 투찰 사정률 3단 선택지 + 원스톱 [분석 실행] & [예측 저장] -->
         <div class="card decision-card" id="decisionCard">
-          <h2>
-            <span>📌 최종 투찰 사정률 3단 선택지 (아이건설넷 입력용)</span>
-            <button class="btn-save" id="saveHistoryBtn" onclick="saveCurrentPrediction()">💾 현재 예측(A·B·C) 저장</button>
-          </h2>
+          <div class="decision-header">
+            <div>
+              <span class="card-subtitle-en">FINAL SELECTION · ONE-STOP CONTROL</span>
+              <h2 class="decision-title" style="margin:0;">최종 투찰 사정률 3단 선택지</h2>
+            </div>
+            <div class="decision-actions">
+              <button class="btn-run-gold" id="topRunBtn" onclick="runAnalysis(false)">▶ 분석 실행</button>
+              <button class="btn-save" id="saveHistoryBtn" onclick="saveCurrentPrediction()">💾 예측 저장</button>
+            </div>
+          </div>
+
           <div class="decision-grid">
             <div class="opt-box opt-a">
               <div class="opt-top">
-                <span class="opt-tag">A. 데이터 안정형</span>
+                <span class="opt-tag">A · 데이터 안정형</span>
                 <button class="btn-copy" onclick="copyRate('optAVal', this)">복사</button>
               </div>
               <div class="opt-val" id="optAVal">-</div>
@@ -778,7 +867,7 @@
             </div>
             <div class="opt-box opt-b">
               <div class="opt-top">
-                <span class="opt-tag">B. 균형 통합형 ★추천</span>
+                <span class="opt-tag">B · 균형 통합형 ★추천</span>
                 <button class="btn-copy" onclick="copyRate('optBVal', this)">복사</button>
               </div>
               <div class="opt-val" id="optBVal">-</div>
@@ -786,7 +875,7 @@
             </div>
             <div class="opt-box opt-c">
               <div class="opt-top">
-                <span class="opt-tag">C. 밀집·직관형</span>
+                <span class="opt-tag">C · 밀집·직관형</span>
                 <button class="btn-copy" onclick="copyRate('optCVal', this)">복사</button>
               </div>
               <div class="opt-val" id="optCVal">-</div>
@@ -804,7 +893,7 @@
           </div>
           <div class="kpi">
             <div class="kpi-label">1등 리듬 다음 회차 타겟</div>
-            <div class="kpi-val" id="nextPred" style="color:var(--accent);">-</div>
+            <div class="kpi-val" id="nextPred" style="color:var(--gold);">-</div>
             <div class="kpi-sub" id="nextRange">스나이핑 범위: -</div>
           </div>
           <div class="kpi">
@@ -815,17 +904,18 @@
         </div>
 
         <!-- 내 감 + 모델 상세 대조 카드 -->
-        <div class="card blend-card">
+        <div class="card">
+          <span class="card-subtitle-en">INTUITION CHECK</span>
           <h2>
-            <span>⚖️ 내 감 vs 모델 상세 대조</span>
+            <span>내 감 vs 모델 상세 대조</span>
             <span class="hint" id="blendMemoTag" style="color:var(--purple); font-weight:700;"></span>
           </h2>
-          <div id="blendEmpty" class="hint">위쪽 <strong>[1단계: 내 감(직관) 먼저 적기]</strong> 칸에 사정률(예: 99.820)을 입력하면 괴리 여부와 밀집 구간 일치도를 표시합니다.</div>
+          <div id="blendEmpty" class="hint"><strong>[1단계: 내 감(직관) 먼저 적기]</strong> 칸에 사정률(예: 99.820)을 입력하면 괴리 여부와 밀집 구간 일치도를 표시합니다.</div>
           <div id="blendContent" style="display:none;">
             <div class="blend-grid">
               <div class="blend-box">
                 <div class="kpi-label">통합 기준점 (가중 합성)</div>
-                <div class="kpi-val" id="blendTarget" style="color:var(--purple);">-</div>
+                <div class="kpi-val" id="blendTarget" style="color:var(--gold);">-</div>
                 <div class="kpi-sub" id="blendZone">통합 존: -</div>
               </div>
               <div class="blend-box">
@@ -845,8 +935,9 @@
 
         <!-- 몬테카를로 카드 -->
         <div class="card">
+          <span class="card-subtitle-en">MONTE CARLO 10,000 SIMULATION</span>
           <h2>
-            <span>🎯 최근 가중치 10,000회 몬테카를로 TOP 3 밀집 구간</span>
+            <span>최근 가중치 TOP 3 밀집 구간</span>
             <button class="btn-secondary btn-sm" onclick="runMonteCarloOnly()">10,000회 재시뮬</button>
           </h2>
           <div class="hint" style="margin-bottom:12px;">※ 몬테카를로 구간 빈도는 과거 분포 기반 모의 빈도이며 실제 낙찰확률이 아닙니다.</div>
@@ -858,8 +949,9 @@
 
         <!-- 추세 차트 카드 -->
         <div class="card">
+          <span class="card-subtitle-en">TIMELINE & TARGET</span>
           <h2>
-            <span>실제 1순위 흐름 vs 1등 리듬 예측선 (보라별 ★: 내 감)</span>
+            <span>실제 1순위 흐름 vs 1등 리듬 예측선 (★ 내 감)</span>
             <span class="hint" id="chartMeta"></span>
           </h2>
           <div class="chart-wrap">
@@ -869,14 +961,15 @@
 
         <!-- 실전 예측 기록 및 사후 채점 히스토리 -->
         <div class="card">
+          <span class="card-subtitle-en">LIVE ARCHIVE & SCORING</span>
           <h2>
-            <span>📚 실전 예측 기록 & 사후 자동 채점 <span class="badge badge-rel-high" id="historyCountBadge" style="margin-left:6px;">0건</span></span>
+            <span>실전 예측 기록 & 사후 자동 채점 <span class="badge badge-rel-high" id="historyCountBadge" style="margin-left:6px;">0건</span></span>
             <div style="display:flex; gap:8px;">
-              <button class="btn-secondary btn-sm" onclick="exportHistoryCSV()">📥 CSV 백업</button>
+              <button class="btn-secondary btn-sm" onclick="exportHistoryCSV()">CSV 백업</button>
               <button class="btn-danger-sm" onclick="clearAllHistory()">전체 삭제</button>
             </div>
           </h2>
-          <div class="hint" style="margin-bottom:12px;">상단 <strong>[💾 현재 예측(A·B·C) 저장]</strong>을 누르면 날짜와 함께 기록됩니다. 개찰 후 '실제 1순위'를 입력하면 가장 가까웠던 선택지가 초록색으로 자동 채점됩니다.</div>
+          <div class="hint" style="margin-bottom:12px;">상단 <strong>[💾 예측 저장]</strong>을 누르면 날짜와 함께 기록됩니다. 개찰 후 '실제 1순위'를 입력하면 가장 가까웠던 선택지가 골드 배지로 자동 채점됩니다.</div>
           <div class="table-scroll">
             <table>
               <thead>
@@ -899,6 +992,7 @@
 
         <!-- 백테스팅 성적표 -->
         <div class="card">
+          <span class="card-subtitle-en">WALK-FORWARD BACKTEST</span>
           <h2>
             <span>4가지 리듬 워크포워드 백테스팅 성적표</span>
             <span class="hint" id="reliabilityBanner"></span>
@@ -921,6 +1015,7 @@
 
         <!-- 구간별 검증 로그 -->
         <div class="card">
+          <span class="card-subtitle-en">VERIFICATION LOG</span>
           <h2>구간별 검증 로그 (1등 리듬 기준 · 학습 구간 내 이상치 분리)</h2>
           <div class="table-scroll">
             <table>
@@ -945,6 +1040,7 @@
     Chart.defaults.font.family = '"Pretendard", -apple-system, BlinkMacSystemFont, sans-serif';
 
     const HISTORY_KEY = 'snipe_prediction_history_v39';
+    const THEME_KEY = 'snipe_sleeve_theme_v4';
 
     let trendChartObj = null;
     let mcChartObj = null;
@@ -968,18 +1064,18 @@
     };
 
     function isDark() {
-      return document.documentElement.getAttribute('data-theme') === 'dark';
+      return document.documentElement.getAttribute('data-theme') !== 'light';
     }
 
     function applyTheme(theme) {
-      if (theme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.getElementById('themeToggleBtn').textContent = '☀️ 라이트 모드';
+      if (theme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.getElementById('themeToggleBtn').textContent = '🌙 옵시디언 다크';
       } else {
-        document.documentElement.removeAttribute('data-theme');
-        document.getElementById('themeToggleBtn').textContent = '🌙 다크 모드';
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeToggleBtn').textContent = '☀️ 아이보리 라이트';
       }
-      localStorage.setItem('snipe_theme', theme);
+      localStorage.setItem(THEME_KEY, theme);
 
       if (latestState.mcChartBins.length) {
         renderMonteCarloChartOnly(latestState.mcChartBins, latestState.mcTop3Set);
@@ -1038,7 +1134,7 @@
 
       const btn = document.getElementById('saveHistoryBtn');
       const orig = btn.textContent;
-      btn.textContent = '✅ 기록 저장 완료!';
+      btn.textContent = '✓ 저장 완료';
       setTimeout(() => { btn.textContent = orig; }, 1300);
     }
 
@@ -1073,7 +1169,7 @@
       const tbody = document.getElementById('historyTable');
 
       if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:22px;">아직 저장된 예측 기록이 없습니다. 상단의 [💾 현재 예측(A·B·C) 저장]을 눌러 기록을 남겨보세요.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:22px;">아직 저장된 예측 기록이 없습니다. 상단의 [💾 예측 저장]을 눌러 기록을 남겨보세요.</td></tr>`;
         return;
       }
 
@@ -1186,9 +1282,9 @@
       navigator.clipboard.writeText(text).then(() => {
         const orig = btn.textContent;
         btn.textContent = '복사됨 ✓';
-        btn.style.background = '#059669';
-        btn.style.color = '#ffffff';
-        btn.style.borderColor = '#059669';
+        btn.style.background = '#d4af37';
+        btn.style.color = '#11100c';
+        btn.style.borderColor = '#d4af37';
         setTimeout(() => {
           btn.textContent = orig;
           btn.style.background = '';
@@ -1257,7 +1353,7 @@
           document.getElementById('colRate').value = rtIdx;
 
           document.getElementById('excelPanel').style.display = 'flex';
-          document.getElementById('excelStatus').textContent = `✅ "${file.name}" 로드 완료 (${excelHeaders[rtIdx]} 기준)`;
+          document.getElementById('excelStatus').textContent = `✓ "${file.name}" 로드 완료 (${excelHeaders[rtIdx]} 기준)`;
           rebuildAgencyGroups();
         } catch (err) {
           document.getElementById('countInfo').textContent = '엑셀 파일을 읽는 중 오류가 발생했습니다.';
@@ -1487,15 +1583,15 @@
       if (mcChartObj) mcChartObj.destroy();
 
       const dark = isDark();
-      const tickColor = dark ? '#94a3b8' : '#64748b';
-      const gridColor = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.18)';
+      const tickColor = dark ? '#8b857a' : '#787267';
+      const gridColor = dark ? 'rgba(212, 175, 55, 0.08)' : 'rgba(154, 118, 36, 0.10)';
 
       const colors = chartBins.map(b => {
         const r = top3Set.get(b.idx);
-        if (r === 1) return dark ? '#34d399' : '#059669';
-        if (r === 2) return dark ? '#fbbf24' : '#d97706';
-        if (r === 3) return dark ? '#a78bfa' : '#7c3aed';
-        return dark ? 'rgba(56, 189, 248, 0.28)' : 'rgba(37, 99, 235, 0.22)';
+        if (r === 1) return dark ? '#d4af37' : '#9a7624';
+        if (r === 2) return dark ? '#45b98e' : '#1d7a57';
+        if (r === 3) return dark ? '#bda0f5' : '#6b46b2';
+        return dark ? 'rgba(212, 175, 55, 0.22)' : 'rgba(154, 118, 36, 0.18)';
       });
 
       mcChartObj = new Chart(ctx, {
@@ -1515,7 +1611,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: { backgroundColor: dark ? '#1e293b' : '#0f172a', padding: 10, cornerRadius: 8 }
+            tooltip: { backgroundColor: '#111115', titleColor: '#ebd282', bodyColor: '#f4f1ea', borderColor: 'rgba(212,175,55,0.35)', borderWidth: 1, padding: 10, cornerRadius: 8 }
           },
           scales: {
             x: { ticks: { color: tickColor, maxRotation: 45, font: { size: 11 } }, grid: { display: false } },
@@ -1584,8 +1680,8 @@
       document.getElementById('biasUpBar').style.width = `${upPct}%`;
 
       let verdict = '균형 장세 (상·하방 대등)';
-      if (downPct >= 60) verdict = '📉 100% 미만 비중 우세 (하방 편향)';
-      else if (upPct >= 60) verdict = '📈 100% 이상 비중 우세 (상방 편향)';
+      if (downPct >= 60) verdict = '100% 미만 비중 우세 (하방 편향)';
+      else if (upPct >= 60) verdict = '100% 이상 비중 우세 (상방 편향)';
       document.getElementById('biasVerdict').textContent = verdict;
     }
 
@@ -1663,7 +1759,7 @@
       diffEl.textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(3)}%p`;
       diffEl.style.color = absDiff <= tol ? 'var(--green)' : absDiff <= 0.30 ? 'var(--amber)' : 'var(--rose)';
       document.getElementById('blendInZone').textContent =
-        inSnipeZone ? `✅ 모델 스나이핑 존(±${tol.toFixed(2)}%p) 내부` : `⚠️ 모델 스나이핑 존 바깥`;
+        inSnipeZone ? `✓ 모델 스나이핑 존(±${tol.toFixed(2)}%p) 내부` : `△ 모델 스나이핑 존 바깥`;
 
       const mcEl = document.getElementById('blendMcMatch');
       if (mcRankHit > 0) {
@@ -1683,15 +1779,15 @@
       if (inSnipeZone && mcRankHit > 0) {
         verdictEl.classList.add('verdict-good');
         verdictEl.textContent =
-          `✅ 강한 합의 구간: 내 감(${rawGut.toFixed(3)}%)이 모델 타겟 및 몬테카를로 TOP ${mcRankHit}와 정확히 겹칩니다. 위 B(균형 통합형) 중심으로 공략하기 좋은 자리입니다.`;
+          `강한 합의 구간: 내 감(${rawGut.toFixed(3)}%)이 모델 타겟 및 몬테카를로 TOP ${mcRankHit}와 정확히 겹칩니다. 위 B(균형 통합형) 중심으로 공략하기 좋은 자리입니다.`;
       } else if (absDiff <= 0.25) {
         verdictEl.classList.add('verdict-mid');
         verdictEl.textContent =
-          `⚖️ 미세 조정 구간: 내 감과 모델 타겟 차이가 ${absDiff.toFixed(3)}%p로 크지 않습니다. 위 B(균형 통합형)나 C(밀집·직관형) 중에서 현장 분위기에 맞춰 고르세요.`;
+          `미세 조정 구간: 내 감과 모델 타겟 차이가 ${absDiff.toFixed(3)}%p로 크지 않습니다. 위 B(균형 통합형)나 C(밀집·직관형) 중에서 현장 분위기에 맞춰 고르세요.`;
       } else {
         verdictEl.classList.add('verdict-warn');
         verdictEl.textContent =
-          `⚠️ 괴리 주의(${absDiff.toFixed(3)}%p 차이): 내 감(${rawGut.toFixed(3)}%)과 모델 타겟(${modelTarget.toFixed(3)}%)이 꽤 벌어졌습니다. 표본 수와 발주처 결을 한 번 더 확인하세요.`;
+          `괴리 주의(${absDiff.toFixed(3)}%p 차이): 내 감(${rawGut.toFixed(3)}%)과 모델 타겟(${modelTarget.toFixed(3)}%)이 꽤 벌어졌습니다. 표본 수와 발주처 결을 한 번 더 확인하세요.`;
       }
 
       renderTrendChart(latestState.parsedData, latestState.winner, latestState.snipeTol, rawGut);
@@ -1800,7 +1896,7 @@
           <td><strong>${r.name}</strong></td>
           <td style="color:var(--green); font-weight:700;">${r.snipeRate.toFixed(1)}% (${r.snipeHits}/${r.evalCount})</td>
           <td>±${r.mae.toFixed(3)}%p</td>
-          <td style="color:var(--accent); font-weight:700;">${r.nextPred.toFixed(3)}%</td>
+          <td style="color:var(--gold); font-weight:700;">${r.nextPred.toFixed(3)}%</td>
         </tr>
       `).join('');
 
@@ -1808,7 +1904,7 @@
         <tr>
           <td>${l.range}</td>
           <td>${l.trainCount}</td>
-          <td style="color:var(--accent); font-weight:700;">${l.pred.toFixed(3)}%</td>
+          <td style="color:var(--gold); font-weight:700;">${l.pred.toFixed(3)}%</td>
           <td style="color:var(--green); font-weight:600;">${l.hits}</td>
           <td>${l.actualMean.toFixed(3)}%</td>
         </tr>
@@ -1816,7 +1912,13 @@
 
       runMonteCarlo(data, 10000);
 
-      if (shouldScroll && window.innerWidth <= 920) {
+      const topBtn = document.getElementById('topRunBtn');
+      if (topBtn) {
+        topBtn.textContent = '✓ 갱신됨';
+        setTimeout(() => { topBtn.textContent = '▶ 분석 실행'; }, 750);
+      }
+
+      if (shouldScroll && window.innerWidth <= 940) {
         const targetCard = document.getElementById('decisionCard');
         if (targetCard) {
           targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1829,12 +1931,12 @@
       if (trendChartObj) trendChartObj.destroy();
 
       const dark = isDark();
-      const tickColor = dark ? '#94a3b8' : '#64748b';
-      const gridColor = dark ? 'rgba(148,163,184,0.12)' : 'rgba(148,163,184,0.15)';
-      const legendColor = dark ? '#cbd5e1' : '#334155';
-      const hitColor = dark ? '#34d399' : '#059669';
-      const predColor = dark ? '#38bdf8' : '#2563eb';
-      const gutColor = dark ? '#a78bfa' : '#7c3aed';
+      const tickColor = dark ? '#8b857a' : '#787267';
+      const gridColor = dark ? 'rgba(212, 175, 55, 0.08)' : 'rgba(154, 118, 36, 0.10)';
+      const legendColor = dark ? '#cbc5b9' : '#3f3c36';
+      const hitColor = dark ? '#45b98e' : '#1d7a57';
+      const predColor = dark ? '#d4af37' : '#9a7624';
+      const gutColor = dark ? '#bda0f5' : '#6b46b2';
 
       const labels = data.map((_, i) => `${i + 1}회`);
       labels.push(`${data.length + 1}회(타겟)`);
@@ -1850,11 +1952,11 @@
 
       const datasets = [
         {
-          label: '실제 1순위 (%) — 초록점: 스나이핑 적중',
+          label: '실제 1순위 (%) — 에메랄드점: 스나이핑 적중',
           data: actualSeries,
-          borderColor: dark ? '#64748b' : '#94a3b8',
-          borderWidth: 1.8,
-          pointRadius: 4,
+          borderColor: dark ? 'rgba(203, 197, 185, 0.45)' : 'rgba(120, 114, 103, 0.48)',
+          borderWidth: 1.7,
+          pointRadius: 3.8,
           pointBackgroundColor: pointColors,
           pointBorderColor: pointColors,
           tension: 0.18
@@ -1866,7 +1968,7 @@
           borderWidth: 2.5,
           borderDash: [5, 4],
           pointRadius: predSeries.map((_, i) => i === predSeries.length - 1 ? 7 : 2.5),
-          pointBackgroundColor: predSeries.map((_, i) => i === predSeries.length - 1 ? '#f43f5e' : predColor),
+          pointBackgroundColor: predSeries.map((_, i) => i === predSeries.length - 1 ? '#df6b7f' : predColor),
           stepped: true
         }
       ];
@@ -1893,7 +1995,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { labels: { color: legendColor, usePointStyle: true, padding: 14 } },
-            tooltip: { backgroundColor: dark ? '#1e293b' : '#0f172a', padding: 10, cornerRadius: 8 }
+            tooltip: { backgroundColor: '#111115', titleColor: '#ebd282', bodyColor: '#f4f1ea', borderColor: 'rgba(212,175,55,0.35)', borderWidth: 1, padding: 10, cornerRadius: 8 }
           },
           scales: {
             x: { ticks: { color: tickColor, font: { size: 11 } }, grid: { color: gridColor } },
@@ -1918,7 +2020,7 @@
     }
 
     window.onload = function() {
-      const savedTheme = localStorage.getItem('snipe_theme') || 'light';
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
       applyTheme(savedTheme);
       renderHistoryTable();
       loadSample();
