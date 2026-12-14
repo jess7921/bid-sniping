@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="1순위 스나이핑" />
-  <title>입찰 1순위 스나이핑 분석기 V3.9 Pro (예측 기록·자동 채점)</title>
+  <title>입찰 1순위 스나이핑 분석기 V3.9 Pro (모바일 최적화)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2334d399' stroke-opacity='0.35' stroke-width='3'/%3E%3Ccircle cx='90' cy='90' r='40' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2.5' stroke-dasharray='7 5'/%3E%3Cline x1='90' y1='16' x2='90' y2='38' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='142' x2='90' y2='164' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='90' x2='38' y2='90' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='142' y1='90' x2='164' y2='90' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='56' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2334d399' stroke-opacity='0.35' stroke-width='3'/%3E%3Ccircle cx='90' cy='90' r='40' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2.5' stroke-dasharray='7 5'/%3E%3Cline x1='90' y1='16' x2='90' y2='38' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='142' x2='90' y2='164' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='16' y1='90' x2='38' y2='90' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='142' y1='90' x2='164' y2='90' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Arial, sans-serif' font-weight='900' font-size='56' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -215,6 +215,7 @@
       border: 1.5px solid rgba(37, 99, 235, 0.28);
       background: var(--decision-bg);
       box-shadow: var(--shadow-md);
+      scroll-margin-top: 14px;
     }
     .decision-grid {
       display: grid;
@@ -480,7 +481,7 @@
     .mc-mid { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
 
     /* 테이블 */
-    .table-scroll { overflow-x: auto; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
     th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th {
@@ -516,6 +517,82 @@
 
     .chart-wrap { position: relative; height: 280px; }
     .chart-wrap-sm { position: relative; height: 220px; }
+
+    /* ===== 모바일 전용 최적화 (아이폰 등 680px 이하) ===== */
+    @media (max-width: 680px) {
+      body {
+        padding: 14px 12px 40px;
+      }
+      .header {
+        padding: 18px 16px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: 1.22rem;
+      }
+      .subtitle {
+        font-size: 0.8rem;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .header-pill {
+        padding: 6px 10px;
+        font-size: 0.74rem;
+      }
+      .btn-theme {
+        padding: 7px 12px;
+        font-size: 0.76rem;
+      }
+      .card {
+        padding: 16px 14px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+      .controls .row,
+      .excel-panel .row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+      .controls .row select,
+      .controls .row input[type="number"],
+      .controls .row input[type="text"],
+      .excel-panel .row select {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .controls .row.row-inline {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .controls .row.row-inline input[type="number"] {
+        width: 76px !important;
+      }
+      /* 아이폰 사파리 입력 시 자동 확대 방지 */
+      input[type="number"],
+      input[type="text"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+      .actual-input {
+        width: 96px !important;
+        padding: 6px 8px !important;
+      }
+      .opt-val {
+        font-size: 1.52rem;
+      }
+      .chart-wrap {
+        height: 230px;
+      }
+      .chart-wrap-sm {
+        height: 190px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -524,7 +601,7 @@
       <div>
         <div class="header-title-wrap">
           <h1>입찰 1순위 스나이핑 분석기</h1>
-          <span class="badge-ver">V3.9 PRO · 기록 & 자동채점</span>
+          <span class="badge-ver">V3.9 PRO · 모바일 최적화</span>
         </div>
         <div class="subtitle">사전 직관(내 감) 고정 · A/B/C 최종 선택지 저장 · 개찰 후 실제 1순위 입력 시 자동 채점 · CSV 백업</div>
       </div>
@@ -648,7 +725,7 @@
               </select>
             </div>
 
-            <div class="row">
+            <div class="row row-inline">
               <label class="hint" for="stepSize">백테스팅 단위</label>
               <div style="display:flex; align-items:center; gap:6px;">
                 <input type="number" id="stepSize" value="5" min="3" max="15" style="width:70px; text-align:center; font-weight:700;" />
@@ -656,8 +733,8 @@
               </div>
             </div>
 
-            <div class="row" style="margin-top:6px;">
-              <button class="btn-primary" onclick="runAnalysis()">스나이핑 분석 실행</button>
+            <div class="row row-inline" style="margin-top:6px;">
+              <button class="btn-primary" onclick="runAnalysis(true)">스나이핑 분석 실행</button>
               <button class="btn-secondary" onclick="loadSample()">샘플</button>
             </div>
 
@@ -685,7 +762,7 @@
 
       <div>
         <!-- 최상단: 최종 투찰 사정률 3단 선택지 + 저장 버튼 -->
-        <div class="card decision-card">
+        <div class="card decision-card" id="decisionCard">
           <h2>
             <span>📌 최종 투찰 사정률 3단 선택지 (아이건설넷 입력용)</span>
             <button class="btn-save" id="saveHistoryBtn" onclick="saveCurrentPrediction()">💾 현재 예측(A·B·C) 저장</button>
@@ -743,7 +820,7 @@
             <span>⚖️ 내 감 vs 모델 상세 대조</span>
             <span class="hint" id="blendMemoTag" style="color:var(--purple); font-weight:700;"></span>
           </h2>
-          <div id="blendEmpty" class="hint">왼쪽 <strong>[1단계: 내 감(직관) 먼저 적기]</strong> 칸에 사정률(예: 99.820)을 입력하면 괴리 여부와 밀집 구간 일치도를 표시합니다.</div>
+          <div id="blendEmpty" class="hint">위쪽 <strong>[1단계: 내 감(직관) 먼저 적기]</strong> 칸에 사정률(예: 99.820)을 입력하면 괴리 여부와 밀집 구간 일치도를 표시합니다.</div>
           <div id="blendContent" style="display:none;">
             <div class="blend-grid">
               <div class="blend-box">
@@ -1240,7 +1317,7 @@
       document.getElementById('activeAgencyBadge').textContent = key === '__ALL__' ? '전체 통합' : key;
       document.getElementById('countInfo').textContent = `불러온 사정률 데이터: ${list.length}개`;
       if (list.length >= 7) {
-        runAnalysis();
+        runAnalysis(false);
       }
     }
 
@@ -1620,7 +1697,7 @@
       renderTrendChart(latestState.parsedData, latestState.winner, latestState.snipeTol, rawGut);
     }
 
-    function runAnalysis() {
+    function runAnalysis(shouldScroll = false) {
       const parsedData = parseInput();
       const filterMode = document.getElementById('outlierFilter').value;
       const rawStep = parseInt(document.getElementById('stepSize').value, 10);
@@ -1738,6 +1815,13 @@
       `).join('');
 
       runMonteCarlo(data, 10000);
+
+      if (shouldScroll && window.innerWidth <= 920) {
+        const targetCard = document.getElementById('decisionCard');
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
     }
 
     function renderTrendChart(data, winner, snipeTol, gutVal) {
@@ -1830,7 +1914,7 @@
       ];
       document.getElementById('activeAgencyBadge').textContent = '샘플 데이터';
       document.getElementById('dataInput').value = sample.join('\n');
-      runAnalysis();
+      runAnalysis(false);
     }
 
     window.onload = function() {
