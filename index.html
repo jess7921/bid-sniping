@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SNIPE 1st" />
-  <title>SNIPE ARCHIVE V4.5 — 입찰 1순위 스나이핑 분석기</title>
+  <title>SNIPE ARCHIVE V4.6 — 입찰 1순위 스나이핑 분석기</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2309090b'/%3E%3Cstop offset='100%25' stop-color='%23181612'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3df9e'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239a7624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='32' fill='none' stroke='%23d4af37' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%23d4af37' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='42' fill='none' stroke='%23d4af37' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3Cline x1='90' y1='18' x2='90' y2='36' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='144' x2='90' y2='162' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='90' x2='36' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='144' y1='90' x2='162' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='54' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2309090b'/%3E%3Cstop offset='100%25' stop-color='%23181612'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3df9e'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239a7624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='32' fill='none' stroke='%23d4af37' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%23d4af37' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='42' fill='none' stroke='%23d4af37' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3Cline x1='90' y1='18' x2='90' y2='36' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='144' x2='90' y2='162' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='90' x2='36' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='144' y1='90' x2='162' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='54' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -250,6 +250,44 @@
       margin-bottom: 2px;
     }
 
+    /* 2슬롯 전환 탭 */
+    .slot-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .slot-tab {
+      background: var(--surface-sub);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .slot-tab .slot-sub {
+      font-size: 0.69rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .slot-tab.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    [data-theme="light"] .slot-tab.active { color: var(--gold); }
+    .slot-tab.active .slot-sub { color: var(--text-secondary); }
+
     .decision-card {
       border: 1px solid var(--border-strong);
       background: var(--decision-bg);
@@ -262,8 +300,8 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border-subtle);
     }
     .decision-title {
@@ -307,7 +345,6 @@
       color: #091410;
     }
 
-    /* A, B, C + 파동·주기형 */
     .decision-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -369,6 +406,26 @@
     .opt-cycle .opt-val { color: var(--cyan); }
     .opt-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.42; }
 
+    /* 슬롯 간 비교 바 */
+    .slot-compare-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .slot-compare-values {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
     .btn-copy {
       background: var(--surface-sub);
       color: var(--text-secondary);
@@ -396,7 +453,7 @@
       border: 1.5px dashed var(--border-strong);
       background: var(--surface-sub);
       border-radius: 12px;
-      padding: 20px 14px;
+      padding: 18px 14px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -405,20 +462,20 @@
       border-color: var(--gold);
       background: var(--gold-soft);
     }
-    .dropzone-title { font-size: 0.86rem; font-weight: 700; color: var(--gold-bright); }
+    .dropzone-title { font-size: 0.85rem; font-weight: 700; color: var(--gold-bright); }
     [data-theme="light"] .dropzone-title { color: var(--gold); }
-    .dropzone-sub { font-size: 0.75rem; color: var(--muted); margin-top: 5px; }
+    .dropzone-sub { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
 
     .excel-panel {
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
       display: none;
       flex-direction: column;
       gap: 10px;
     }
     .excel-status {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--green);
       background: var(--green-soft);
       border: 1px solid rgba(69, 185, 142, 0.28);
@@ -726,9 +783,9 @@
         <div class="header-eyebrow">SNIPE ARCHIVE · QUIET LUXURY EDITION</div>
         <div class="header-title-wrap">
           <h1>입찰 1순위 스나이핑 분석기</h1>
-          <span class="badge-ver">V4.5 SLEEVE · 정밀 중심값</span>
+          <span class="badge-ver">V4.6 SLEEVE · 2슬롯 비교</span>
         </div>
-        <div class="subtitle">비대칭 하한미달 탈락 분리 · 밀집 실제 중심값 · 파동·주기형 상시 노출 · 구글 시트 PC/아이폰 공유</div>
+        <div class="subtitle">토공·상수도 2슬롯 병렬 전환 비교 · 비대칭 하한미달 탈락 분리 · 파동·주기형 상시 노출 · 구글 시트 공유</div>
       </div>
       <div class="header-actions">
         <div class="header-pill">
@@ -766,11 +823,23 @@
         </div>
 
         <div class="card">
-          <span class="card-subtitle-en">STEP 02 · ARCHIVE UPLOAD</span>
-          <h2>아이건설넷 엑셀 업로드</h2>
+          <span class="card-subtitle-en">STEP 02 · DUAL SLOT ARCHIVE</span>
+          <h2>아이건설넷 엑셀 (2슬롯 전환)</h2>
+
+          <div class="slot-tabs">
+            <button type="button" class="slot-tab active" id="slotTab0" onclick="switchSlot(0)">
+              <span>슬롯 1 (비교 A)</span>
+              <span class="slot-sub" id="slotLabel0">파일 없음 · 샘플 대기</span>
+            </button>
+            <button type="button" class="slot-tab" id="slotTab1" onclick="switchSlot(1)">
+              <span>슬롯 2 (비교 B)</span>
+              <span class="slot-sub" id="slotLabel1">파일 없음 · 추가 가능</span>
+            </button>
+          </div>
+
           <div class="dropzone" id="dropzone" onclick="document.getElementById('excelFile').click()">
-            <div class="dropzone-title">엑셀 파일(.xlsx / .xls / .csv) 선택 또는 드래그</div>
-            <div class="dropzone-sub">브라우저 내부에서만 처리되며 외부로 전송되지 않습니다.</div>
+            <div class="dropzone-title" id="dropzoneTitle">현재 슬롯에 엑셀(.xlsx/.xls/.csv) 올리기</div>
+            <div class="dropzone-sub">슬롯 1·2를 번갈아 누르면 데이터가 그대로 유지되며 즉시 비교됩니다.</div>
             <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" style="display:none;" />
           </div>
 
@@ -802,7 +871,7 @@
             <span>1순위 사정률 데이터</span>
             <span class="hint" id="activeAgencyBadge" style="color:var(--gold); font-weight:700;"></span>
           </h2>
-          <textarea id="dataInput" placeholder="사정률 숫자(85~115)를 붙여넣으세요."></textarea>
+          <textarea id="dataInput" placeholder="사정률 숫자(85~115)를 붙여넣으세요." oninput="syncManualInputToSlot()"></textarea>
 
           <div class="controls">
             <div class="row">
@@ -910,7 +979,7 @@
         <div class="card decision-card" id="decisionCard">
           <div class="decision-header">
             <div>
-              <span class="card-subtitle-en">FINAL SELECTION · A/B/C + CYCLE REFERENCE</span>
+              <span class="card-subtitle-en" id="decisionSlotTag">FINAL SELECTION · SLOT 1</span>
               <h2 class="decision-title" style="margin:0;">최종 투찰 사정률 선택지</h2>
             </div>
             <div class="decision-actions">
@@ -952,6 +1021,11 @@
               <div class="opt-val" id="optCycleVal">-</div>
               <div class="opt-desc" id="optCycleDesc">파동·주기(Cycle) 상시 참고 타겟</div>
             </div>
+          </div>
+
+          <div class="slot-compare-bar" id="slotCompareBar">
+            <span id="otherSlotTitle" style="color:var(--gold); font-weight:700;">비교 슬롯 대기 중</span>
+            <span class="slot-compare-values" id="otherSlotValues">슬롯 2에 다른 공종 엑셀을 올리면 나란히 비교됩니다.</span>
           </div>
         </div>
 
@@ -1128,9 +1202,26 @@
     let mcChartObj = null;
     let activeData = [];
 
-    let excelRows = [];
-    let excelHeaders = [];
-    let agencyMap = new Map();
+    function createEmptySlot(index) {
+      return {
+        index,
+        fileName: '',
+        rateColLabel: '',
+        hasExcel: false,
+        excelRows: [],
+        excelHeaders: [],
+        agencyMap: new Map(),
+        selectedAgency: '__ALL__',
+        colAgency: 0,
+        colRate: 1,
+        rawText: '',
+        badge: index === 0 ? '샘플 데이터' : '슬롯 2',
+        summary: null
+      };
+    }
+
+    const slots = [createEmptySlot(0), createEmptySlot(1)];
+    let activeSlotIdx = 0;
 
     let latestState = {
       parsedData: [],
@@ -1173,6 +1264,85 @@
 
     function toggleTheme() {
       applyTheme(isDark() ? 'light' : 'dark');
+    }
+
+    function updateSlotTabsUI() {
+      [0, 1].forEach(i => {
+        const tab = document.getElementById(`slotTab${i}`);
+        const sub = document.getElementById(`slotLabel${i}`);
+        const s = slots[i];
+        tab.classList.toggle('active', i === activeSlotIdx);
+        if (s.fileName) {
+          sub.textContent = s.fileName;
+        } else if (s.rawText.trim()) {
+          const cnt = s.rawText.trim().split(/[\s,]+/).length;
+          sub.textContent = `${s.badge} · ${cnt}건`;
+        } else {
+          sub.textContent = '파일 없음 · 클릭해 추가';
+        }
+      });
+
+      const cur = slots[activeSlotIdx];
+      document.getElementById('dropzoneTitle').textContent =
+        `슬롯 ${activeSlotIdx + 1}에 엑셀(.xlsx/.xls/.csv) 올리기`;
+      document.getElementById('decisionSlotTag').textContent =
+        `FINAL SELECTION · 슬롯 ${activeSlotIdx + 1}${cur.fileName ? ` (${cur.fileName})` : ''}`;
+
+      const other = slots[activeSlotIdx === 0 ? 1 : 0];
+      const otherName = `슬롯 ${other.index + 1}${other.fileName ? ` (${other.fileName})` : ` · ${other.badge}`}`;
+      if (other.summary) {
+        const sm = other.summary;
+        document.getElementById('otherSlotTitle').textContent = `비교 대상: ${otherName}`;
+        document.getElementById('otherSlotValues').textContent =
+          `A ${sm.optA.toFixed(3)}% · B ${sm.optB.toFixed(3)}% · C ${sm.optC.toFixed(3)}% · 파동 ${sm.optCycle.toFixed(3)}%`;
+      } else {
+        document.getElementById('otherSlotTitle').textContent = `비교 슬롯 (${otherName})`;
+        document.getElementById('otherSlotValues').textContent = '다른 공종 엑셀을 올리거나 탭을 눌러 비교하세요.';
+      }
+    }
+
+    function switchSlot(idx) {
+      if (idx !== 0 && idx !== 1) return;
+      // 현재 슬롯 텍스트 저장
+      slots[activeSlotIdx].rawText = document.getElementById('dataInput').value;
+      activeSlotIdx = idx;
+      const s = slots[activeSlotIdx];
+
+      document.getElementById('dataInput').value = s.rawText || '';
+      document.getElementById('activeAgencyBadge').textContent = s.badge || `슬롯 ${idx + 1}`;
+
+      if (s.hasExcel) {
+        const colOpts = s.excelHeaders.map((h, i) => `<option value="${i}">${i + 1}. ${h}</option>`).join('');
+        document.getElementById('colAgency').innerHTML = colOpts;
+        document.getElementById('colRate').innerHTML = colOpts;
+        document.getElementById('colAgency').value = s.colAgency;
+        document.getElementById('colRate').value = s.colRate;
+
+        const sortedAgencies = Array.from(s.agencyMap.entries())
+          .filter(([k]) => k !== '__ALL__')
+          .sort((a, b) => b[1].length - a[1].length);
+        const allRates = s.agencyMap.get('__ALL__') || [];
+        let html = `<option value="__ALL__">전체 발주처 통합 (${allRates.length}건)</option>`;
+        for (const [name, arr] of sortedAgencies) {
+          html += `<option value="${name.replace(/"/g, '&quot;')}">${name} (${arr.length}건)</option>`;
+        }
+        document.getElementById('agencySelect').innerHTML = html;
+        document.getElementById('agencySelect').value = s.selectedAgency;
+        document.getElementById('excelPanel').style.display = 'flex';
+        document.getElementById('excelStatus').textContent = `✓ "${s.fileName}" 로드 완료 (${s.rateColLabel} 기준)`;
+      } else {
+        document.getElementById('excelPanel').style.display = 'none';
+      }
+
+      updateSlotTabsUI();
+      if (parseInput().length >= 7) {
+        runAnalysis(false);
+      }
+    }
+
+    function syncManualInputToSlot() {
+      slots[activeSlotIdx].rawText = document.getElementById('dataInput').value;
+      updateSlotTabsUI();
     }
 
     function getGasUrl() {
@@ -1518,38 +1688,48 @@
             if (score > bestScore) { bestScore = score; headerIdx = i; }
           }
 
-          excelHeaders = raw2D[headerIdx].map((h, idx) => String(h || '').trim() || `열 ${idx + 1}`);
-          excelRows = raw2D.slice(headerIdx + 1).filter(r => r.some(c => String(c || '').trim() !== ''));
+          const headers = raw2D[headerIdx].map((h, idx) => String(h || '').trim() || `열 ${idx + 1}`);
+          const rows = raw2D.slice(headerIdx + 1).filter(r => r.some(c => String(c || '').trim() !== ''));
 
-          let agIdx = excelHeaders.findIndex(h => agencyKeys.some(k => h.replace(/\s+/g, '').includes(k)));
-          let rtIdx = excelHeaders.findIndex(h => {
+          let agIdx = headers.findIndex(h => agencyKeys.some(k => h.replace(/\s+/g, '').includes(k)));
+          let rtIdx = headers.findIndex(h => {
             const clean = h.replace(/\s+/g, '');
             return clean.includes('1순위사정률') || clean.includes('1순위사정율') || clean.includes('1순위투찰률');
           });
           if (rtIdx === -1) {
-            rtIdx = excelHeaders.findIndex(h => {
+            rtIdx = headers.findIndex(h => {
               const clean = h.replace(/\s+/g, '');
               return (clean.includes('사정률') || clean.includes('사정율')) && !clean.includes('나의');
             });
           }
           if (rtIdx === -1) {
-            rtIdx = excelHeaders.findIndex(h => {
+            rtIdx = headers.findIndex(h => {
               const clean = h.replace(/\s+/g, '');
               return clean.includes('예정가격사정률') || clean.includes('예가율');
             });
           }
 
           if (agIdx === -1) agIdx = 0;
-          if (rtIdx === -1) rtIdx = Math.min(1, excelHeaders.length - 1);
+          if (rtIdx === -1) rtIdx = Math.min(1, headers.length - 1);
 
-          const colOpts = excelHeaders.map((h, i) => `<option value="${i}">${i + 1}. ${h}</option>`).join('');
+          const s = slots[activeSlotIdx];
+          s.hasExcel = true;
+          s.fileName = file.name;
+          s.rateColLabel = headers[rtIdx];
+          s.excelHeaders = headers;
+          s.excelRows = rows;
+          s.colAgency = agIdx;
+          s.colRate = rtIdx;
+          s.selectedAgency = '__ALL__';
+
+          const colOpts = headers.map((h, i) => `<option value="${i}">${i + 1}. ${h}</option>`).join('');
           document.getElementById('colAgency').innerHTML = colOpts;
           document.getElementById('colRate').innerHTML = colOpts;
           document.getElementById('colAgency').value = agIdx;
           document.getElementById('colRate').value = rtIdx;
 
           document.getElementById('excelPanel').style.display = 'flex';
-          document.getElementById('excelStatus').textContent = `✓ "${file.name}" 로드 완료 (${excelHeaders[rtIdx]} 기준)`;
+          document.getElementById('excelStatus').textContent = `✓ "${file.name}" 로드 완료 (${headers[rtIdx]} 기준)`;
           rebuildAgencyGroups();
         } catch (err) {
           document.getElementById('countInfo').textContent = '엑셀 파일을 읽는 중 오류가 발생했습니다.';
@@ -1571,43 +1751,55 @@
     }
 
     function rebuildAgencyGroups() {
-      const agIdx = parseInt(document.getElementById('colAgency').value, 10);
-      const rtIdx = parseInt(document.getElementById('colRate').value, 10);
+      const s = slots[activeSlotIdx];
+      s.colAgency = parseInt(document.getElementById('colAgency').value, 10);
+      s.colRate = parseInt(document.getElementById('colRate').value, 10);
 
-      agencyMap = new Map();
+      const map = new Map();
       const allRates = [];
 
-      for (const row of excelRows) {
-        const agency = String(row[agIdx] || '').trim();
-        const val = normalizeRateCell(row[rtIdx]);
+      for (const row of s.excelRows) {
+        const agency = String(row[s.colAgency] || '').trim();
+        const val = normalizeRateCell(row[s.colRate]);
         if (val === null) continue;
 
         allRates.push(val);
         if (agency) {
-          if (!agencyMap.has(agency)) agencyMap.set(agency, []);
-          agencyMap.get(agency).push(val);
+          if (!map.has(agency)) map.set(agency, []);
+          map.get(agency).push(val);
         }
       }
 
-      const sortedAgencies = Array.from(agencyMap.entries()).sort((a, b) => b[1].length - a[1].length);
-      const select = document.getElementById('agencySelect');
+      map.set('__ALL__', allRates);
+      s.agencyMap = map;
+
+      const sortedAgencies = Array.from(map.entries())
+        .filter(([k]) => k !== '__ALL__')
+        .sort((a, b) => b[1].length - a[1].length);
+
       let html = `<option value="__ALL__">전체 발주처 통합 (${allRates.length}건)</option>`;
       for (const [name, arr] of sortedAgencies) {
         html += `<option value="${name.replace(/"/g, '&quot;')}">${name} (${arr.length}건)</option>`;
       }
-      select.innerHTML = html;
-      agencyMap.set('__ALL__', allRates);
-
-      select.value = '__ALL__';
+      document.getElementById('agencySelect').innerHTML = html;
+      s.selectedAgency = '__ALL__';
+      document.getElementById('agencySelect').value = '__ALL__';
       applyAgencyData();
     }
 
     function applyAgencyData() {
+      const s = slots[activeSlotIdx];
       const key = document.getElementById('agencySelect').value;
-      const list = agencyMap.get(key) || [];
-      document.getElementById('dataInput').value = list.join('\n');
-      document.getElementById('activeAgencyBadge').textContent = key === '__ALL__' ? '전체 통합' : key;
+      s.selectedAgency = key;
+      const list = s.agencyMap.get(key) || [];
+      const textVal = list.join('\n');
+      s.rawText = textVal;
+      s.badge = key === '__ALL__' ? `슬롯 ${activeSlotIdx + 1} · 전체` : `${key}`;
+
+      document.getElementById('dataInput').value = textVal;
+      document.getElementById('activeAgencyBadge').textContent = s.badge;
       document.getElementById('countInfo').textContent = `불러온 사정률 데이터: ${list.length}개`;
+      updateSlotTabsUI();
       if (list.length >= 7) {
         runAnalysis(false);
       }
@@ -1955,6 +2147,14 @@
       latestState.optC = valC;
       latestState.optCycle = valCycle;
 
+      slots[activeSlotIdx].summary = {
+        optA: valA,
+        optB: valB,
+        optC: valC,
+        optCycle: valCycle
+      };
+      updateSlotTabsUI();
+
       document.getElementById('optAVal').textContent = `${valA.toFixed(3)}%`;
       document.getElementById('optADesc').textContent = `${latestState.winner.name} 타겟${bufTag}`;
 
@@ -2064,6 +2264,8 @@
     }
 
     function runAnalysis(shouldScroll = false) {
+      slots[activeSlotIdx].rawText = document.getElementById('dataInput').value;
+
       const parsedData = parseInput();
       const filterMode = document.getElementById('outlierFilter').value;
       const scoreMode = document.getElementById('scoreMode').value || 'asym';
@@ -2339,8 +2541,15 @@
         99.895, 100.340, 99.874, 99.945, 100.290,
         99.688, 99.860, 99.915, 99.950, 99.828
       ];
+      const textVal = sample.join('\n');
+      slots[activeSlotIdx].hasExcel = false;
+      slots[activeSlotIdx].fileName = '';
+      slots[activeSlotIdx].rawText = textVal;
+      slots[activeSlotIdx].badge = '샘플 데이터';
+      document.getElementById('excelPanel').style.display = 'none';
       document.getElementById('activeAgencyBadge').textContent = '샘플 데이터';
-      document.getElementById('dataInput').value = sample.join('\n');
+      document.getElementById('dataInput').value = textVal;
+      updateSlotTabsUI();
       runAnalysis(false);
     }
 
