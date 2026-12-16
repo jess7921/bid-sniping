@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SNIPE 1st" />
-  <title>SNIPE ARCHIVE V4.6 — 입찰 1순위 스나이핑 분석기</title>
+  <title>SNIPE ARCHIVE V5.0 — 입찰 1순위 스나이핑 분석기 FINAL</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2309090b'/%3E%3Cstop offset='100%25' stop-color='%23181612'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3df9e'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239a7624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='32' fill='none' stroke='%23d4af37' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%23d4af37' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='42' fill='none' stroke='%23d4af37' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3Cline x1='90' y1='18' x2='90' y2='36' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='144' x2='90' y2='162' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='90' x2='36' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='144' y1='90' x2='162' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='54' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2309090b'/%3E%3Cstop offset='100%25' stop-color='%23181612'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3df9e'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239a7624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='32' fill='none' stroke='%23d4af37' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%23d4af37' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='42' fill='none' stroke='%23d4af37' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3Cline x1='90' y1='18' x2='90' y2='36' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='144' x2='90' y2='162' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='90' x2='36' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='144' y1='90' x2='162' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='54' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -210,7 +210,7 @@
       border-color: #ebd282;
     }
 
-    .grid { display: grid; grid-template-columns: 344px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .grid { display: grid; grid-template-columns: 348px minmax(0, 1fr); gap: 20px; align-items: start; }
     @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
 
     .card {
@@ -250,7 +250,6 @@
       margin-bottom: 2px;
     }
 
-    /* 2슬롯 전환 탭 */
     .slot-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -287,6 +286,31 @@
     }
     [data-theme="light"] .slot-tab.active { color: var(--gold); }
     .slot-tab.active .slot-sub { color: var(--text-secondary); }
+
+    .opt-margin-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-apply-opt {
+      background: var(--gold);
+      color: #11100c;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-apply-opt:hover { filter: brightness(1.08); }
 
     .decision-card {
       border: 1px solid var(--border-strong);
@@ -406,7 +430,6 @@
     .opt-cycle .opt-val { color: var(--cyan); }
     .opt-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.42; }
 
-    /* 슬롯 간 비교 바 */
     .slot-compare-bar {
       margin-top: 12px;
       padding: 10px 12px;
@@ -783,9 +806,9 @@
         <div class="header-eyebrow">SNIPE ARCHIVE · QUIET LUXURY EDITION</div>
         <div class="header-title-wrap">
           <h1>입찰 1순위 스나이핑 분석기</h1>
-          <span class="badge-ver">V4.6 SLEEVE · 2슬롯 비교</span>
+          <span class="badge-ver">V5.0 SLEEVE · FINAL</span>
         </div>
-        <div class="subtitle">토공·상수도 2슬롯 병렬 전환 비교 · 비대칭 하한미달 탈락 분리 · 파동·주기형 상시 노출 · 구글 시트 공유</div>
+        <div class="subtitle">2슬롯 공종 비교 · 기초금액대 필터 · 최적 안전마진 자동추천 · 비대칭 채점 · 구글 시트 동기화</div>
       </div>
       <div class="header-actions">
         <div class="header-pill">
@@ -823,7 +846,7 @@
         </div>
 
         <div class="card">
-          <span class="card-subtitle-en">STEP 02 · DUAL SLOT ARCHIVE</span>
+          <span class="card-subtitle-en">STEP 02 · DUAL SLOT & AMOUNT FILTER</span>
           <h2>아이건설넷 엑셀 (2슬롯 전환)</h2>
 
           <div class="slot-tabs">
@@ -847,18 +870,31 @@
             <div class="excel-status" id="excelStatus"></div>
             <div class="row">
               <label class="hint" for="agencySelect">발주처 선택</label>
-              <select id="agencySelect" style="width: 200px; font-weight: 700; color: var(--gold-bright);" onchange="applyAgencyData()"></select>
+              <select id="agencySelect" style="width: 204px; font-weight: 700; color: var(--gold-bright);" onchange="applyAgencyData()"></select>
+            </div>
+            <div class="row">
+              <label class="hint" for="amountFilter">기초금액대</label>
+              <select id="amountFilter" style="width: 204px;" onchange="applyAgencyData()">
+                <option value="all" selected>전체 금액대</option>
+                <option value="u1">1억 미만 (소액수의)</option>
+                <option value="b13">1억 ~ 3억</option>
+                <option value="o3">3억 이상 (적격심사)</option>
+              </select>
             </div>
             <details style="margin-top:2px;">
               <summary class="hint" style="cursor:pointer;">열(컬럼) 인식이 다를 경우 수동 지정</summary>
               <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
                 <div class="row">
                   <label class="hint" for="colAgency">발주처 열</label>
-                  <select id="colAgency" style="width: 185px;" onchange="rebuildAgencyGroups()"></select>
+                  <select id="colAgency" style="width: 188px;" onchange="rebuildAgencyGroups()"></select>
                 </div>
                 <div class="row">
                   <label class="hint" for="colRate">사정률 열</label>
-                  <select id="colRate" style="width: 185px;" onchange="rebuildAgencyGroups()"></select>
+                  <select id="colRate" style="width: 188px;" onchange="rebuildAgencyGroups()"></select>
+                </div>
+                <div class="row">
+                  <label class="hint" for="colAmount">기초금액 열</label>
+                  <select id="colAmount" style="width: 188px;" onchange="rebuildAgencyGroups()"></select>
                 </div>
               </div>
             </details>
@@ -866,7 +902,7 @@
         </div>
 
         <div class="card">
-          <span class="card-subtitle-en">STEP 03 · PARAMETERS & BUFFER</span>
+          <span class="card-subtitle-en">STEP 03 · PARAMETERS & OPTIMAL BUFFER</span>
           <h2>
             <span>1순위 사정률 데이터</span>
             <span class="hint" id="activeAgencyBadge" style="color:var(--gold); font-weight:700;"></span>
@@ -876,7 +912,7 @@
           <div class="controls">
             <div class="row">
               <label class="hint" for="scoreMode" style="color:var(--gold); font-weight:700;">채점 방식</label>
-              <select id="scoreMode" class="param-highlight" style="width: 188px;" onchange="runAnalysis(false)">
+              <select id="scoreMode" class="param-highlight" style="width: 192px;" onchange="runAnalysis(false)">
                 <option value="asym" selected>비대칭 실전 (하한미달 탈락)</option>
                 <option value="sym">대칭 참고 (±오차 단순근접)</option>
               </select>
@@ -884,19 +920,27 @@
 
             <div class="row">
               <label class="hint" for="safetyBuffer" style="color:var(--gold); font-weight:700;">안전 마진 (상향)</label>
-              <select id="safetyBuffer" class="param-highlight" style="width: 188px;" onchange="runAnalysis(false)">
+              <select id="safetyBuffer" class="param-highlight" style="width: 192px;" onchange="runAnalysis(false)">
                 <option value="0">0.00%p (순수 모델값)</option>
                 <option value="0.03">+0.03%p (미세 방어)</option>
                 <option value="0.05" selected>+0.05%p (실전 권장)</option>
                 <option value="0.08">+0.08%p (보수 방어)</option>
                 <option value="0.12">+0.12%p (강력 방어)</option>
-                <option value="0.15">+0.15%p (안전 최우선)</option>
+                <option value="0.15">+0.15%p (안전 우선)</option>
+                <option value="0.20">+0.20%p (초안전 방어)</option>
+                <option value="0.25">+0.25%p (극보수 방어)</option>
+                <option value="0.30">+0.30%p (최대 방어)</option>
               </select>
+            </div>
+
+            <div class="opt-margin-box" id="optMarginBox" style="display:none;">
+              <span id="optMarginText">최적 마진 탐색 중...</span>
+              <button type="button" class="btn-apply-opt" onclick="applyOptimalMargin()">적용</button>
             </div>
 
             <div class="row">
               <label class="hint" for="snipeTol">스나이핑 허용폭</label>
-              <select id="snipeTol" style="width: 188px;" onchange="runAnalysis(false)">
+              <select id="snipeTol" style="width: 192px;" onchange="runAnalysis(false)">
                 <option value="0.10">0.10%p 이내 (초정밀)</option>
                 <option value="0.15">0.15%p 이내 (정밀)</option>
                 <option value="0.20" selected>0.20%p 이내 (실전 권장)</option>
@@ -906,7 +950,7 @@
 
             <div class="row">
               <label class="hint" for="orderSelect">입력 순서</label>
-              <select id="orderSelect" style="width: 188px;" onchange="runAnalysis(false)">
+              <select id="orderSelect" style="width: 192px;" onchange="runAnalysis(false)">
                 <option value="desc">최신 공고가 위 (아이건설넷)</option>
                 <option value="asc">오래된 공고가 위 (시간순)</option>
               </select>
@@ -914,7 +958,7 @@
 
             <div class="row">
               <label class="hint" for="outlierFilter">이상치 필터</label>
-              <select id="outlierFilter" style="width: 188px;" onchange="runAnalysis(false)">
+              <select id="outlierFilter" style="width: 192px;" onchange="runAnalysis(false)">
                 <option value="iqr" selected>구간 내 IQR 극단치 제외 (권장)</option>
                 <option value="range1">99.0% ~ 101.0% 범위만 사용</option>
                 <option value="none">제외 안 함 (원본 전체)</option>
@@ -923,7 +967,7 @@
 
             <div class="row">
               <label class="hint" for="decayMode">최근 가중치</label>
-              <select id="decayMode" style="width: 188px;" onchange="runAnalysis(false)">
+              <select id="decayMode" style="width: 192px;" onchange="runAnalysis(false)">
                 <option value="1">균등 (모든 회차 동일)</option>
                 <option value="2.5" selected>최근 가중 2.5x (권장)</option>
                 <option value="4">초단기 집중 4.0x</option>
@@ -932,7 +976,7 @@
 
             <div class="row">
               <label class="hint" for="binWidth">시뮬 구간 폭</label>
-              <select id="binWidth" style="width: 188px;" onchange="runAnalysis(false)">
+              <select id="binWidth" style="width: 192px;" onchange="runAnalysis(false)">
                 <option value="0.05">0.05%p</option>
                 <option value="0.10" selected>0.10%p (표준)</option>
                 <option value="0.15">0.15%p</option>
@@ -943,7 +987,7 @@
             <div class="row row-inline">
               <label class="hint" for="stepSize">백테스팅 단위</label>
               <div style="display:flex; align-items:center; gap:6px;">
-                <input type="number" id="stepSize" value="5" min="1" max="15" style="width:68px; text-align:center; font-weight:700;" onchange="runAnalysis(false)" />
+                <input type="number" id="stepSize" value="1" min="1" max="15" style="width:68px; text-align:center; font-weight:700;" onchange="runAnalysis(false)" />
                 <span class="hint">개마다 갱신</span>
               </div>
             </div>
@@ -1170,7 +1214,7 @@
 
         <div class="card">
           <span class="card-subtitle-en">VERIFICATION LOG</span>
-          <h2>구간별 검증 로그 (1등 리듬 기준 · 학습 구간 내 이상치 분리)</h2>
+          <h2>구간별 검증 로그 (1등 리듬 기준 · 최근 30구간)</h2>
           <div class="table-scroll">
             <table>
               <thead>
@@ -1210,10 +1254,12 @@
         hasExcel: false,
         excelRows: [],
         excelHeaders: [],
-        agencyMap: new Map(),
+        agencyMap: new Map(), // agency -> [{rate, amount}]
         selectedAgency: '__ALL__',
+        amountFilter: 'all',
         colAgency: 0,
         colRate: 1,
+        colAmount: -1,
         rawText: '',
         badge: index === 0 ? '샘플 데이터' : '슬롯 2',
         summary: null
@@ -1230,6 +1276,7 @@
       snipeTol: 0.20,
       safetyBuffer: 0.05,
       scoreMode: 'asym',
+      recommendedMargin: null,
       mcTop3: [],
       mcChartBins: [],
       mcTop3Set: new Map(),
@@ -1264,6 +1311,18 @@
 
     function toggleTheme() {
       applyTheme(isDark() ? 'light' : 'dark');
+    }
+
+    function formatDisplayDate(raw) {
+      if (!raw) return '-';
+      const str = String(raw).trim();
+      if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(str)) return str.slice(0, 16);
+      const d = new Date(str);
+      if (!isNaN(d.getTime())) {
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+      return str;
     }
 
     function updateSlotTabsUI() {
@@ -1303,7 +1362,6 @@
 
     function switchSlot(idx) {
       if (idx !== 0 && idx !== 1) return;
-      // 현재 슬롯 텍스트 저장
       slots[activeSlotIdx].rawText = document.getElementById('dataInput').value;
       activeSlotIdx = idx;
       const s = slots[activeSlotIdx];
@@ -1313,21 +1371,25 @@
 
       if (s.hasExcel) {
         const colOpts = s.excelHeaders.map((h, i) => `<option value="${i}">${i + 1}. ${h}</option>`).join('');
+        const amtOpts = `<option value="-1">(선택 안 함)</option>` + colOpts;
         document.getElementById('colAgency').innerHTML = colOpts;
         document.getElementById('colRate').innerHTML = colOpts;
+        document.getElementById('colAmount').innerHTML = amtOpts;
         document.getElementById('colAgency').value = s.colAgency;
         document.getElementById('colRate').value = s.colRate;
+        document.getElementById('colAmount').value = s.colAmount;
 
         const sortedAgencies = Array.from(s.agencyMap.entries())
           .filter(([k]) => k !== '__ALL__')
           .sort((a, b) => b[1].length - a[1].length);
-        const allRates = s.agencyMap.get('__ALL__') || [];
-        let html = `<option value="__ALL__">전체 발주처 통합 (${allRates.length}건)</option>`;
+        const allItems = s.agencyMap.get('__ALL__') || [];
+        let html = `<option value="__ALL__">전체 발주처 통합 (${allItems.length}건)</option>`;
         for (const [name, arr] of sortedAgencies) {
           html += `<option value="${name.replace(/"/g, '&quot;')}">${name} (${arr.length}건)</option>`;
         }
         document.getElementById('agencySelect').innerHTML = html;
         document.getElementById('agencySelect').value = s.selectedAgency;
+        document.getElementById('amountFilter').value = s.amountFilter || 'all';
         document.getElementById('excelPanel').style.display = 'flex';
         document.getElementById('excelStatus').textContent = `✓ "${s.fileName}" 로드 완료 (${s.rateColLabel} 기준)`;
       } else {
@@ -1402,9 +1464,13 @@
           setSyncStatus('시트 응답 형식이 올바르지 않습니다.', true);
           return;
         }
-        saveHistoryList(data.items);
+        const cleaned = data.items.map(it => ({
+          ...it,
+          date: formatDisplayDate(it.date)
+        }));
+        saveHistoryList(cleaned);
         renderHistoryTable();
-        setSyncStatus(`✓ 구글 시트 동기화 완료 (${data.items.length}건 · ${formatNow()})`);
+        setSyncStatus(`✓ 구글 시트 동기화 완료 (${cleaned.length}건 · ${formatNow()})`);
         if (showNotice) {
           const badge = document.getElementById('historyCountBadge');
           if (badge) badge.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1573,7 +1639,7 @@
 
         return `
           <tr>
-            <td style="white-space:nowrap; font-size:0.78rem; color:var(--muted);">${r.date}</td>
+            <td style="white-space:nowrap; font-size:0.78rem; color:var(--muted);">${formatDisplayDate(r.date)}</td>
             <td>${agencyMemo}</td>
             <td style="color:var(--purple); font-weight:600;">${r.gut !== null && !isNaN(r.gut) ? Number(r.gut).toFixed(3) + '%' : '-'}</td>
             <td>${fmtOpt('A', r.optA)}</td>
@@ -1605,7 +1671,7 @@
         const resultKey = allUnder ? '전원하한미달' : bestKey;
         const errStr = bestErr !== null ? bestErr.toFixed(3) : '';
         return [
-          r.date,
+          formatDisplayDate(r.date),
           r.agency,
           r.memo || '',
           r.gut !== null && !isNaN(r.gut) ? Number(r.gut).toFixed(3) : '',
@@ -1662,6 +1728,12 @@
       });
     }
 
+    function parseAmountCell(rawCell) {
+      if (rawCell === null || rawCell === undefined || rawCell === '') return null;
+      const num = parseFloat(String(rawCell).replace(/[^0-9.]/g, ''));
+      return isNaN(num) ? null : num;
+    }
+
     function handleExcelFile(file) {
       const reader = new FileReader();
       reader.onload = function(evt) {
@@ -1708,6 +1780,10 @@
               return clean.includes('예정가격사정률') || clean.includes('예가율');
             });
           }
+          let amtIdx = headers.findIndex(h => {
+            const clean = h.replace(/\s+/g, '');
+            return clean.includes('기초금액') || clean.includes('추정가격');
+          });
 
           if (agIdx === -1) agIdx = 0;
           if (rtIdx === -1) rtIdx = Math.min(1, headers.length - 1);
@@ -1720,13 +1796,19 @@
           s.excelRows = rows;
           s.colAgency = agIdx;
           s.colRate = rtIdx;
+          s.colAmount = amtIdx;
           s.selectedAgency = '__ALL__';
+          s.amountFilter = 'all';
 
           const colOpts = headers.map((h, i) => `<option value="${i}">${i + 1}. ${h}</option>`).join('');
+          const amtOpts = `<option value="-1">(선택 안 함)</option>` + colOpts;
           document.getElementById('colAgency').innerHTML = colOpts;
           document.getElementById('colRate').innerHTML = colOpts;
+          document.getElementById('colAmount').innerHTML = amtOpts;
           document.getElementById('colAgency').value = agIdx;
           document.getElementById('colRate').value = rtIdx;
+          document.getElementById('colAmount').value = amtIdx;
+          document.getElementById('amountFilter').value = 'all';
 
           document.getElementById('excelPanel').style.display = 'flex';
           document.getElementById('excelStatus').textContent = `✓ "${file.name}" 로드 완료 (${headers[rtIdx]} 기준)`;
@@ -1754,30 +1836,33 @@
       const s = slots[activeSlotIdx];
       s.colAgency = parseInt(document.getElementById('colAgency').value, 10);
       s.colRate = parseInt(document.getElementById('colRate').value, 10);
+      s.colAmount = parseInt(document.getElementById('colAmount').value, 10);
 
       const map = new Map();
-      const allRates = [];
+      const allItems = [];
 
       for (const row of s.excelRows) {
         const agency = String(row[s.colAgency] || '').trim();
-        const val = normalizeRateCell(row[s.colRate]);
-        if (val === null) continue;
+        const rate = normalizeRateCell(row[s.colRate]);
+        if (rate === null) continue;
+        const amount = s.colAmount >= 0 ? parseAmountCell(row[s.colAmount]) : null;
+        const item = { rate, amount };
 
-        allRates.push(val);
+        allItems.push(item);
         if (agency) {
           if (!map.has(agency)) map.set(agency, []);
-          map.get(agency).push(val);
+          map.get(agency).push(item);
         }
       }
 
-      map.set('__ALL__', allRates);
+      map.set('__ALL__', allItems);
       s.agencyMap = map;
 
       const sortedAgencies = Array.from(map.entries())
         .filter(([k]) => k !== '__ALL__')
         .sort((a, b) => b[1].length - a[1].length);
 
-      let html = `<option value="__ALL__">전체 발주처 통합 (${allRates.length}건)</option>`;
+      let html = `<option value="__ALL__">전체 발주처 통합 (${allItems.length}건)</option>`;
       for (const [name, arr] of sortedAgencies) {
         html += `<option value="${name.replace(/"/g, '&quot;')}">${name} (${arr.length}건)</option>`;
       }
@@ -1787,14 +1872,32 @@
       applyAgencyData();
     }
 
+    function filterByAmount(items, amtMode) {
+      if (amtMode === 'all') return items;
+      return items.filter(it => {
+        if (it.amount === null) return false;
+        if (amtMode === 'u1') return it.amount < 100000000;
+        if (amtMode === 'b13') return it.amount >= 100000000 && it.amount < 300000000;
+        if (amtMode === 'o3') return it.amount >= 300000000;
+        return true;
+      });
+    }
+
     function applyAgencyData() {
       const s = slots[activeSlotIdx];
       const key = document.getElementById('agencySelect').value;
+      const amtMode = document.getElementById('amountFilter').value || 'all';
       s.selectedAgency = key;
-      const list = s.agencyMap.get(key) || [];
+      s.amountFilter = amtMode;
+
+      const rawItems = s.agencyMap.get(key) || [];
+      const filtered = filterByAmount(rawItems, amtMode);
+      const list = filtered.map(it => it.rate);
       const textVal = list.join('\n');
+
+      const amtLabels = { all: '', u1: ' · 1억미만', b13: ' · 1~3억', o3: ' · 3억이상' };
       s.rawText = textVal;
-      s.badge = key === '__ALL__' ? `슬롯 ${activeSlotIdx + 1} · 전체` : `${key}`;
+      s.badge = (key === '__ALL__' ? `슬롯 ${activeSlotIdx + 1} · 전체` : key) + (amtLabels[amtMode] || '');
 
       document.getElementById('dataInput').value = textVal;
       document.getElementById('activeAgencyBadge').textContent = s.badge;
@@ -2115,6 +2218,52 @@
       }
     ];
 
+    function findOptimalSafetyMargin(parsedData, basePredsByStrategy, snipeTol) {
+      const candidates = [0, 0.03, 0.05, 0.08, 0.12, 0.15, 0.20, 0.25, 0.30];
+      let best = null;
+
+      for (const m of candidates) {
+        let bestHitRateForM = -1;
+        let underRateForBest = 100;
+
+        for (const basePreds of basePredsByStrategy) {
+          let hits = 0, unders = 0, cnt = 0;
+          for (let i = 0; i < parsedData.length; i++) {
+            if (basePreds[i] === null) continue;
+            const diff = (basePreds[i] + m) - parsedData[i];
+            cnt++;
+            if (diff < 0) unders++;
+            if (diff >= 0 && diff <= snipeTol) hits++;
+          }
+          if (cnt === 0) continue;
+          const hr = (hits / cnt) * 100;
+          const ur = (unders / cnt) * 100;
+          if (hr > bestHitRateForM || (hr === bestHitRateForM && ur < underRateForBest)) {
+            bestHitRateForM = hr;
+            underRateForBest = ur;
+          }
+        }
+
+        const isSafe = underRateForBest <= 35;
+        if (!best) {
+          best = { margin: m, hitRate: bestHitRateForM, underRate: underRateForBest, isSafe };
+        } else if (isSafe && !best.isSafe) {
+          best = { margin: m, hitRate: bestHitRateForM, underRate: underRateForBest, isSafe };
+        } else if (isSafe === best.isSafe) {
+          if (bestHitRateForM > best.hitRate || (bestHitRateForM === best.hitRate && underRateForBest < best.underRate)) {
+            best = { margin: m, hitRate: bestHitRateForM, underRate: underRateForBest, isSafe };
+          }
+        }
+      }
+      return best;
+    }
+
+    function applyOptimalMargin() {
+      if (latestState.recommendedMargin === null) return;
+      document.getElementById('safetyBuffer').value = String(latestState.recommendedMargin);
+      runAnalysis(false);
+    }
+
     function updateBiasUI(data) {
       const downCnt = data.filter(v => v < 100).length;
       const upCnt = data.length - downCnt;
@@ -2272,7 +2421,7 @@
       const isAsym = scoreMode === 'asym';
       const safetyBuffer = parseFloat(document.getElementById('safetyBuffer').value) || 0;
       const rawStep = parseInt(document.getElementById('stepSize').value, 10);
-      const step = isNaN(rawStep) ? 5 : Math.max(1, rawStep);
+      const step = isNaN(rawStep) ? 1 : Math.max(1, rawStep);
       const snipeTol = parseFloat(document.getElementById('snipeTol').value) || 0.20;
       const decayRatio = parseFloat(document.getElementById('decayMode').value) || 2.5;
 
@@ -2297,7 +2446,9 @@
 
       updateBiasUI(data);
 
+      const basePredsCollection = [];
       const results = strategies.map(st => {
+        const basePreds = new Array(parsedData.length).fill(null);
         const preds = new Array(parsedData.length).fill(null);
         const logs = [];
         let totalAbsErr = 0, evalCount = 0, snipeHits = 0, underFails = 0;
@@ -2305,13 +2456,15 @@
         for (let cp = startTrain; cp < parsedData.length; cp += effectiveStep) {
           const rawHistory = parsedData.slice(0, cp);
           const { clean: cleanHistory } = filterOutliersWithinSample(rawHistory, filterMode);
-          const predVal = st.predict(cleanHistory) + safetyBuffer;
+          const rawPred = st.predict(cleanHistory);
+          const predVal = rawPred + safetyBuffer;
 
           const endIdx = Math.min(cp + effectiveStep, parsedData.length);
           const actualSlice = parsedData.slice(cp, endIdx);
 
           let blockHits = 0, blockUnders = 0;
           for (let i = cp; i < endIdx; i++) {
+            basePreds[i] = rawPred;
             preds[i] = predVal;
             const diff = predVal - parsedData[i];
             totalAbsErr += Math.abs(diff);
@@ -2338,6 +2491,7 @@
           });
         }
 
+        basePredsCollection.push(basePreds);
         const rawNext = st.predict(data);
         const nextPred = rawNext + safetyBuffer;
         return {
@@ -2354,6 +2508,22 @@
           nextPred
         };
       });
+
+      // 비대칭 모드 최적 안전 마진 자동 추천
+      const optBox = document.getElementById('optMarginBox');
+      if (isAsym) {
+        const opt = findOptimalSafetyMargin(parsedData, basePredsCollection, snipeTol);
+        if (opt) {
+          latestState.recommendedMargin = opt.margin;
+          optBox.style.display = 'flex';
+          document.getElementById('optMarginText').innerHTML =
+            `추천 마진: <strong style="color:var(--gold-bright);">+${opt.margin.toFixed(2)}%p</strong> (적중 ${opt.hitRate.toFixed(1)}% · 탈락 ${opt.underRate.toFixed(1)}%)`;
+        } else {
+          optBox.style.display = 'none';
+        }
+      } else {
+        optBox.style.display = 'none';
+      }
 
       const cycleResult = results.find(r => r.id === 'E');
 
