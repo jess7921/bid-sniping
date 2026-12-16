@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SNIPE 1st" />
-  <title>SNIPE ARCHIVE V4.4 — 입찰 1순위 스나이핑 분석기</title>
+  <title>SNIPE ARCHIVE V4.5 — 입찰 1순위 스나이핑 분석기</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2309090b'/%3E%3Cstop offset='100%25' stop-color='%23181612'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3df9e'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239a7624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='32' fill='none' stroke='%23d4af37' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%23d4af37' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='42' fill='none' stroke='%23d4af37' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3Cline x1='90' y1='18' x2='90' y2='36' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='144' x2='90' y2='162' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='90' x2='36' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='144' y1='90' x2='162' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='54' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2309090b'/%3E%3Cstop offset='100%25' stop-color='%23181612'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3df9e'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239a7624'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='38' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='168' height='168' rx='32' fill='none' stroke='%23d4af37' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='56' fill='none' stroke='%23d4af37' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='90' cy='90' r='42' fill='none' stroke='%23d4af37' stroke-opacity='0.25' stroke-width='1.5' stroke-dasharray='5 5'/%3E%3Cline x1='90' y1='18' x2='90' y2='36' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='90' y1='144' x2='90' y2='162' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='18' y1='90' x2='36' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='144' y1='90' x2='162' y2='90' stroke='%23d4af37' stroke-width='2.5' stroke-linecap='round'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-family='Georgia, serif' font-weight='700' font-size='54' fill='url(%23gold)'%3E1st%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -307,7 +307,7 @@
       color: #091410;
     }
 
-    /* 4단 선택지 (A, B, C, D 파동형) */
+    /* A, B, C + 파동·주기형 */
     .decision-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -339,7 +339,7 @@
       box-shadow: 0 8px 24px rgba(212, 175, 55, 0.12);
     }
     .opt-box.opt-c { border-color: rgba(189, 160, 245, 0.28); }
-    .opt-box.opt-d { border-color: rgba(94, 194, 214, 0.34); }
+    .opt-box.opt-cycle { border-color: rgba(94, 194, 214, 0.34); }
     .opt-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
     .opt-tag {
       font-size: 0.7rem;
@@ -353,7 +353,7 @@
     .opt-b .opt-tag { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid rgba(212, 175, 55, 0.35); }
     [data-theme="light"] .opt-b .opt-tag { color: var(--gold); }
     .opt-c .opt-tag { background: var(--purple-soft); color: var(--purple); }
-    .opt-d .opt-tag { background: var(--cyan-soft); color: var(--cyan); }
+    .opt-cycle .opt-tag { background: var(--cyan-soft); color: var(--cyan); }
     .opt-val {
       font-family: var(--sans);
       font-size: 1.48rem;
@@ -366,7 +366,7 @@
     .opt-b .opt-val { color: var(--gold-bright); }
     [data-theme="light"] .opt-b .opt-val { color: var(--gold); }
     .opt-c .opt-val { color: var(--purple); }
-    .opt-d .opt-val { color: var(--cyan); }
+    .opt-cycle .opt-val { color: var(--cyan); }
     .opt-desc { font-size: 0.74rem; color: var(--muted); line-height: 1.42; }
 
     .btn-copy {
@@ -726,9 +726,9 @@
         <div class="header-eyebrow">SNIPE ARCHIVE · QUIET LUXURY EDITION</div>
         <div class="header-title-wrap">
           <h1>입찰 1순위 스나이핑 분석기</h1>
-          <span class="badge-ver">V4.4 SLEEVE · 4단(파동형 고정)</span>
+          <span class="badge-ver">V4.5 SLEEVE · 정밀 중심값</span>
         </div>
-        <div class="subtitle">비대칭 하한미달 탈락 분리 · 파동·주기(D) 상시 노출 · 안전 마진 튜닝 · 구글 시트 PC/아이폰 공유</div>
+        <div class="subtitle">비대칭 하한미달 탈락 분리 · 밀집 실제 중심값 · 파동·주기형 상시 노출 · 구글 시트 PC/아이폰 공유</div>
       </div>
       <div class="header-actions">
         <div class="header-pill">
@@ -910,8 +910,8 @@
         <div class="card decision-card" id="decisionCard">
           <div class="decision-header">
             <div>
-              <span class="card-subtitle-en">FINAL SELECTION · 4 OPTIONS (CYCLE PINNED)</span>
-              <h2 class="decision-title" style="margin:0;">최종 투찰 사정률 4단 선택지</h2>
+              <span class="card-subtitle-en">FINAL SELECTION · A/B/C + CYCLE REFERENCE</span>
+              <h2 class="decision-title" style="margin:0;">최종 투찰 사정률 선택지</h2>
             </div>
             <div class="decision-actions">
               <button class="btn-run-gold" id="topRunBtn" onclick="runAnalysis(false)">▶ 분석 실행</button>
@@ -942,15 +942,15 @@
                 <button class="btn-copy" onclick="copyRate('optCVal', this)">복사</button>
               </div>
               <div class="opt-val" id="optCVal">-</div>
-              <div class="opt-desc" id="optCDesc">몬테카를로 1순위 밀집 + 마진/감 반영</div>
+              <div class="opt-desc" id="optCDesc">몬테카를로 1순위 실제 중심값 + 마진/감</div>
             </div>
-            <div class="opt-box opt-d">
+            <div class="opt-box opt-cycle">
               <div class="opt-top">
-                <span class="opt-tag">D · 파동·주기형</span>
-                <button class="btn-copy" onclick="copyRate('optDVal', this)">복사</button>
+                <span class="opt-tag">파동·주기형</span>
+                <button class="btn-copy" onclick="copyRate('optCycleVal', this)">복사</button>
               </div>
-              <div class="opt-val" id="optDVal">-</div>
-              <div class="opt-desc" id="optDDesc">E. 파동·주기(Cycle) 상시 참고 타겟</div>
+              <div class="opt-val" id="optCycleVal">-</div>
+              <div class="opt-desc" id="optCycleDesc">파동·주기(Cycle) 상시 참고 타겟</div>
             </div>
           </div>
         </div>
@@ -1146,7 +1146,7 @@
       optA: null,
       optB: null,
       optC: null,
-      optD: null
+      optCycle: null
     };
 
     function isDark() {
@@ -1787,13 +1787,17 @@
         if (idx === -1) idx = data.length - 1;
         const simVal = data[idx] + randn() * noiseScale;
         const binIdx = Math.floor(simVal / binWidth);
-        bins.set(binIdx, (bins.get(binIdx) || 0) + 1);
+        const prev = bins.get(binIdx) || { count: 0, sum: 0 };
+        prev.count += 1;
+        prev.sum += simVal;
+        bins.set(binIdx, prev);
       }
 
-      const binList = Array.from(bins.entries()).map(([idx, count]) => {
+      const binList = Array.from(bins.entries()).map(([idx, stat]) => {
         const start = idx * binWidth;
         const end = start + binWidth;
-        return { idx, start, end, mid: (start + end) / 2, count, prob: (count / iterations) * 100 };
+        const actualMean = stat.sum / stat.count;
+        return { idx, start, end, mid: actualMean, count: stat.count, prob: (stat.count / iterations) * 100 };
       });
 
       const top3 = [...binList].sort((a, b) => b.count - a.count).slice(0, 3);
@@ -1815,7 +1819,7 @@
           <span class="mc-rank">${rankLabels[i]}</span>
           <div class="mc-range">${b.start.toFixed(3)}% ~ ${b.end.toFixed(3)}%</div>
           <div class="mc-prob">모의 빈도 ${b.prob.toFixed(1)}% (${b.count.toLocaleString()}회)</div>
-          <div class="mc-mid">구간 중앙값: <strong>${b.mid.toFixed(3)}%</strong></div>
+          <div class="mc-mid">실제 밀집 중심: <strong>${b.mid.toFixed(3)}%</strong></div>
         </div>
       `).join('');
 
@@ -1936,20 +1940,20 @@
       document.getElementById('biasVerdict').textContent = verdict;
     }
 
-    function updateDecisionCards(modelTarget, mcTop1Mid, cycleTarget, rawGut, modelWeight, safetyBuffer) {
+    function updateDecisionCards(modelTarget, mcTop1Center, cycleTarget, rawGut, modelWeight, safetyBuffer) {
       const hasGut = !isNaN(rawGut) && rawGut >= 85 && rawGut <= 115;
-      const mcBuffered = mcTop1Mid + safetyBuffer;
+      const mcBuffered = mcTop1Center + safetyBuffer;
       const bufTag = safetyBuffer > 0 ? ` · 마진 +${safetyBuffer.toFixed(2)}%p` : '';
 
       const valA = modelTarget;
       const valB = hasGut ? (modelTarget * modelWeight + rawGut * (1 - modelWeight)) : ((modelTarget + mcBuffered) / 2);
       const valC = hasGut ? ((rawGut + mcBuffered) / 2) : mcBuffered;
-      const valD = cycleTarget;
+      const valCycle = cycleTarget;
 
       latestState.optA = valA;
       latestState.optB = valB;
       latestState.optC = valC;
-      latestState.optD = valD;
+      latestState.optCycle = valCycle;
 
       document.getElementById('optAVal').textContent = `${valA.toFixed(3)}%`;
       document.getElementById('optADesc').textContent = `${latestState.winner.name} 타겟${bufTag}`;
@@ -1962,11 +1966,11 @@
       document.getElementById('optCVal').textContent = `${valC.toFixed(3)}%`;
       document.getElementById('optCDesc').textContent = hasGut
         ? `내 감(${rawGut.toFixed(3)}%)과 밀집(${mcBuffered.toFixed(3)}%) 중간`
-        : `몬테카를로 1순위 중앙값(${mcTop1Mid.toFixed(3)}%)${bufTag}`;
+        : `몬테카를로 실제 중심(${mcTop1Center.toFixed(3)}%)${bufTag}`;
 
-      document.getElementById('optDVal').textContent = `${valD.toFixed(3)}%`;
+      document.getElementById('optCycleVal').textContent = `${valCycle.toFixed(3)}%`;
       const cycleRate = latestState.cycleResult ? latestState.cycleResult.snipeRate.toFixed(1) : '-';
-      document.getElementById('optDDesc').textContent = `파동·주기 타겟 (적중 ${cycleRate}%)${bufTag}`;
+      document.getElementById('optCycleDesc').textContent = `파동·주기 타겟 (적중 ${cycleRate}%)${bufTag}`;
     }
 
     function updateIntuitionBlend() {
@@ -1979,10 +1983,10 @@
       const isAsym = latestState.scoreMode === 'asym';
 
       const modelTarget = latestState.winner.nextPred;
-      const mcTop1Mid = latestState.mcTop3[0].mid;
+      const mcTop1Center = latestState.mcTop3[0].mid;
       const cycleTarget = latestState.cycleResult.nextPred;
 
-      updateDecisionCards(modelTarget, mcTop1Mid, cycleTarget, rawGut, modelWeight, latestState.safetyBuffer);
+      updateDecisionCards(modelTarget, mcTop1Center, cycleTarget, rawGut, modelWeight, latestState.safetyBuffer);
       document.getElementById('blendMemoTag').textContent = memo ? `메모: ${memo}` : '';
 
       if (isNaN(rawGut) || rawGut < 85 || rawGut > 115) {
